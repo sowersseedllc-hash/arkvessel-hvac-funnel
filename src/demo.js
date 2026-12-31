@@ -1,6 +1,6 @@
 /* Personalized HVAC contractor site + Instant Estimate assistant.
    URL params (all optional; same format as contact.demo_link):
-   ?company=<name>&town=<town>&state=<ST>&phone=<their number, shown on the page>&address=<..>&email=<..>&hours=<..>&license=<..>&years=<n>[&call=<number the Call buttons dial>] */
+   ?company=<name>&town=<town>&state=<ST>&phone=<their number, shown on the page>&address=<..>&email=<..>&hours=<..>&license=<..>[&call=<number the Call buttons dial>] */
 (function () {
   var root = document.getElementById('ark'); if (!root) return;
   var $ = function (s, c) { return (c || root).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
@@ -14,7 +14,6 @@
     phone: '',                       /* number SHOWN on the page when the link has no &phone= (blank = shows callNumber) */
     email: '', address: '',          /* shown in the contact block when set (rows hide when empty) */
     hours: 'Mon-Fri 8:00 AM - 5:00 PM',
-    years: '7',                      /* years in business; a link can override with &years= */
     license: '',                     /* license number; hidden when empty; a link can set &license= */
     bookUrl: '',                     /* calendar link for "Book a Time" (blank = scrolls to the quote form) */
     leadUrl: '',                     /* where the owner lands after submitting (page 4). Blank = page-4.html next to this page. In GHL set to the page 4 funnel step path, e.g. '/hvac-step-4'. Params pass through automatically. */
@@ -50,7 +49,6 @@
   var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
   var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);
   var email = P.email || CONFIG.email, address = P.address || CONFIG.address, hours = P.hours || CONFIG.hours || 'Mon-Fri 8:00 AM - 5:00 PM';
-  var yrs = P.years || CONFIG.years || '7', yearsTxt = /^\d+$/.test(yrs) ? yrs + (yrs === '1' ? ' year' : ' years') : yrs;
   var license = P.license || CONFIG.license;
   var NAME = CONFIG.assistantName || 'Billy';
 
@@ -115,8 +113,7 @@
    'We repair and install air conditioners, furnaces, heat pumps and ductless systems. Every job starts the same way: we listen to what you are seeing and feeling, check the system carefully, and explain what we found in plain language before any work begins.',
    'Whether you need an emergency repair, a replacement quote, or a maintenance plan that helps you avoid breakdowns, give ' + company + ' a call. We will walk you through your options and let you decide what makes sense for your home and budget.'
   ].forEach(function (t) { var p = document.createElement('p'); p.textContent = t; ip.appendChild(p); });
-  txt('#valYears', yearsTxt);
-  if (license) { txt('#valLic', license.replace(/^#\s*/, '')); $('#factLic').hidden = false; }
+  if (license) { txt('#valLic', license.replace(/^#\s*/, '')); $('#factLic').hidden = false; $('#facts').hidden = false; }
   txt('#areaH', town ? 'Serving ' + town + ' and surrounding communities' : 'Serving our local area');
   txt('#areaP', town ? company + ' proudly serves ' + town + ' and the surrounding communities with fast, dependable heating and cooling service.' : company + ' provides heating and cooling repair, installation, and maintenance to homeowners throughout our service area.');
   if (town) { /* the map src is set below, once state names are known (needs ST) */ }

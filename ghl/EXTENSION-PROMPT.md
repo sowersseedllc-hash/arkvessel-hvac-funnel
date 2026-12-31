@@ -21,11 +21,11 @@ STEP 2. Copy the new code. Open this raw link in a new browser tab, press Ctrl+A
 STEP 3. Open the step in the builder. It should have one section > one row > one column > one "Custom JS/HTML" element. Open that element's code editor, select all of the existing code (Ctrl+A), paste the copied file over it, and save the element. Keep section/row/column settings as they are (full width, zero padding, zero margin). Page settings: background white (#FFFFFF); page title "Your website preview". Click Save. (Do not click Publish on anything else.)
 
 STEP 4. Check the result in Preview, in desktop and phone view. Add this ending to the Preview URL:
-  ?company=Cool%20Breeze%20Heating%20%26%20Air&town=Chico&state=CA&phone=5305550142&address=123%20Main%20St%2C%20Chico%2C%20CA%2095926&email=info%40coolbreezehvac.com&hours=Mon-Sat%207%20AM%20-%206%20PM&license=1234567&years=12
+  ?company=Cool%20Breeze%20Heating%20%26%20Air&town=Chico&state=CA&phone=5305550142&address=123%20Main%20St%2C%20Chico%2C%20CA%2095926&email=info%40coolbreezehvac.com&hours=Mon-Sat%207%20AM%20-%206%20PM&license=1234567
 Confirm:
   - Top bar: logo "cool breeze / HEATING & AIR", the phone (530) 555-0142 and the hours, and a green Call Now.
   - Hero: headline "Fast, Reliable AC Repair & Installation in Chico" over a white service van photo with the business logo on its side panel, softly blended into the dark panel (no hard edge). No person wearing a mask anywhere.
-  - Sections in order: intro (with the technician photo wearing a small logo patch, "12 years" and "#1234567"), Our Services (six cards), Why Choose Us (four items), "What our customers say" with a slow right-to-left reviews strip and a small "Sample reviews" note, "Serving Chico and surrounding communities" with a map of Chico, then a dark contact block (address, email and hours filled in) with a quote form, then the footer.
+  - Sections in order: intro (with the technician photo wearing a small logo patch, "#1234567" in a small license card (shown only when a license number is present)), Our Services (six cards), Why Choose Us (four items), "What our customers say" with a slow right-to-left reviews strip and a small "Sample reviews" note, "Serving Chico and surrounding communities" with a map of Chico, then a dark contact block (address, email and hours filled in) with a quote form, then the footer.
   - The quote form has tap buttons for the problem ("Not cooling", "Not heating", ...), Other shows a text box, email is required, the mobile number has a "Send code" step, and the address box suggests addresses as you type.
   - Tap or inspect any "Call Now" button: it must dial (949) 345-0342 (tel:+19493450342) even though the page shows (530) 555-0142.
   - Remove everything after the "?" so only the plain Preview URL is left: the page must still load (placeholder company name, no map, no license box, phone shown (949) 345-0342, hours Mon-Fri 8:00 AM - 5:00 PM).
@@ -38,7 +38,7 @@ STEP 5. STOP. Report back to me with: the preview link, anything that did not wo
 ```
 
 ## Notes for Vu (not part of the prompt)
-- Link parameters (all optional): `company`, `town`, `state`, `phone` (the lead's own number, display only), `address`, `email`, `hours`, `license`, `years` (default 7), `call` (override the number the Call buttons dial). Every Call Now button dials the number in the `CONFIG.callNumber` line at the top of the code (`(949) 345-0342`).
+- Link parameters (all optional): `company`, `town`, `state`, `phone` (the lead's own number, display only), `address`, `email`, `hours`, `license`, `call` (override the number the Call buttons dial). Every Call Now button dials the number in the `CONFIG.callNumber` line at the top of the code (`(949) 345-0342`).
 - Sample reviews live in one array (`REVIEWS`) at the top of the code. Replace them with the business's real reviews at the client build and delete the "Sample reviews" note. Or paste GHL's reviews widget into the `ghl-reviews-slot` spot and the strip hides itself.
 - Other GHL embed spots (search the code for the names): quote form `GHL FORM SLOT` (`ghl-form-quote`, with GHL's native phone verification), chat `ghl-chat-slot`.
 - The Instant Estimate assistant and the quote form are front end only until you set `CONFIG.webhookUrl` (a GHL inbound webhook) or define `window.ARK_HVAC_ONSUBMIT`. The phone "Send code" step is a demo (code 123456) until `window.ARK_HVAC_OTP = { send, verify }` is defined. Search the code for `INSTANT ESTIMATE ASSISTANT` and `shared contact fields` for the notes.
