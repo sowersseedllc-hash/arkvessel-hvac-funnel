@@ -16,6 +16,7 @@
     hours: 'Mon-Fri 8:00 AM - 5:00 PM',
     license: '',                     /* license number; hidden when empty; a link can set &license= */
     bookUrl: '',                     /* calendar link for "Book a Time" (blank = scrolls to the quote form) */
+    faqUrl: '',                      /* the full FAQ page. Blank = faq.html next to this page. In GHL set to the FAQ page path, e.g. '/hvac-faq'. Params pass through automatically. */
     leadUrl: '',                     /* where the owner lands after submitting (page 4). Blank = page-4.html next to this page. In GHL set to the page 4 funnel step path, e.g. '/hvac-step-4'. Params pass through automatically. */
     webhookUrl: '',                  /* GHL inbound webhook (Workflow trigger) that receives leads. Blank = demo mode, nothing is sent. */
     /* --- per-client build (AEO / search). Fill these in the client's copy; links can still override company/town/state/phone/address/etc. --- */
@@ -150,7 +151,11 @@
     }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
     rv.forEach(function (e) { io.observe(e); });
   }
-  var pimg = $('.ph-in img');
+  /* desktop: the dark Get in touch section is exactly as tall as the hero section (the card and the left group are centered inside it) */
+  var heroEl = $('#hero'), ctEl = $('#contact');
+  function fitContact() { if (!heroEl || !ctEl) return; ctEl.style.minHeight = (window.matchMedia && matchMedia('(min-width:901px)').matches) ? heroEl.offsetHeight + 'px' : ''; }
+  fitContact(); window.addEventListener('resize', fitContact); window.addEventListener('load', fitContact); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitContact);
+  if ('ResizeObserver' in window && heroEl) new ResizeObserver(fitContact).observe(heroEl);  var pimg = $('.ph-in img');
   if (!rm && pimg && window.matchMedia && matchMedia('(min-width:901px)').matches) {
     var tick = false;
     window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; var y = window.pageYOffset; if (y < 900) pimg.style.transform = 'translate3d(0,' + Math.min(12, y * .02).toFixed(1) + 'px,0)'; }); }, { passive: true });
@@ -220,23 +225,16 @@
   /* ===== AEO (answer engine optimization): answer-first FAQ, per-business head tags and JSON-LD schema, all built from the same values the page shows
      (company, town, state, phone, address, hours). On the demo this runs in the browser; for a client, run tools/export-aeo.mjs to get the same tags as static HTML. ===== */
   var loc = town ? town + (state ? ', ' + state : '') : '', inT = town ? ' in ' + town : '';
-  var FAQ = [
-    ['How much does AC repair cost' + inT + '?', 'The cost depends on what is actually wrong, so ' + company + ' confirms pricing after a technician diagnoses your system. We do not guess over the phone. You will hear the cause, your repair options and the price before any work begins, and then you decide whether to go ahead.'],
-    ['Does ' + company + ' offer same-day AC repair' + inT + '?', 'Same-day appointments are often available' + (town ? ' for ' + town + ' homeowners' : '') + ', depending on that day\u2019s schedule and how urgent the problem is. Call ' + company + ' at ' + phoneDisp + ' and we will tell you the earliest time a technician can reach your home. If today is full, we will offer the next available window.'],
-    ['What should I do if my AC stops cooling?', 'First confirm the thermostat is set to cool, check your breaker, and replace a dirty air filter. If the air is still warm, turn the system off so it does not run in a bad state, and call ' + company + ' at ' + phoneDisp + '. A technician can diagnose the cause and explain your options.'],
-    ['Should I repair or replace my air conditioner?', 'It depends on the age of the system, how often it breaks down and what the repair involves. A technician from ' + company + ' will inspect your equipment, explain what they found in plain language and go over both options with you' + inT + '. If a repair is the smart choice, we will say so.'],
-    ['How often should I have my heating and cooling system serviced?', 'Most manufacturers recommend a professional tune-up once a year, ideally before the cooling or heating season begins. A checkup catches small problems before they become breakdowns and keeps your system efficient. ' + company + ' offers maintenance and tune-ups for homes' + inT + '. Call us to schedule one.'],
-    ['What is a ductless mini-split, and is it right for my home?', 'A ductless mini-split heats and cools one room without ductwork, which suits additions, garages and rooms that never match the rest of the house. A technician from ' + company + ' can look at your space' + inT + ' and tell you whether a mini-split or your existing system makes more sense.'],
-    ['What areas does ' + company + ' serve?', company + ' serves ' + (town ? town + ' and the surrounding communities' : 'homeowners throughout our service area') + ' with air conditioning, heating and ductwork service. Not sure whether we cover your address? Call ' + phoneDisp + ' or send a request through this page, and we will confirm right away whether we can get a technician to your home.'],
-    ['What are ' + company + '\u2019s hours, and how do I book service?', company + ' is open ' + hours + '. Call ' + phoneDisp + ', request a quote online, or use the Instant Estimate chat on this page to get started. We will call or text you back to confirm a time that works for you, and a technician arrives ready to look at the problem.'],
-    ['Is ' + company + ' licensed and insured?', 'Yes. ' + company + ' is a licensed and insured heating and cooling contractor' + (town ? ' serving ' + town : '') + (license ? ', and our license number is ' + license.replace(/^#\s*/, '') : '') + '. If you would like to see our license and insurance details before we visit, just ask when you call or when we confirm your appointment.']
-  ];
+  /* the five most useful questions (full list lives on the FAQ page); visible text and FAQPage schema come from the same array */
+  var FAQ = window.__arkFaq({ company: company, town: town, phone: phoneDisp, hours: hours, license: license }).slice(0, 5);
   var faqBox = $('#faqList');
-  FAQ.forEach(function (qa, i) {
+  FAQ.forEach(function (qa) {
     var d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
-    s.textContent = qa[0]; p.textContent = qa[1]; if (i === 0) d.open = true;
+    s.textContent = qa[0]; p.textContent = qa[1];
     d.appendChild(s); d.appendChild(p); faqBox.appendChild(d);
   });
+  var faqUrl = (CONFIG.faqUrl || 'faq.html') + (window.location.search || '');
+  $$('[data-faq-link]').forEach(function (a) { a.setAttribute('href', faqUrl); });
 
   /* NAP (name, address, phone) in the footer, the same strings used in the header, contact block and schema */
   (function () {
@@ -426,12 +424,22 @@
   var qForm = $('#qForm'), qChips = $('#qChips'), qOther = $('#qOther'), qF = mkFields($('#qFields'));
   ISSUES.forEach(function (t) { var l = document.createElement('label'); l.className = 'qc'; var i = document.createElement('input'); i.type = 'radio'; i.name = 'issue'; i.value = t; var s = document.createElement('span'); s.textContent = t; l.appendChild(i); l.appendChild(s); qChips.appendChild(l); });
   qChips.addEventListener('change', function () { var v = qForm.elements.issue.value; qOther.hidden = v !== 'Other'; $('[data-for=issue]', qForm).textContent = ''; if (v === 'Other') qForm.elements.other.focus(); });
+  var qS1 = $('#qS1'), qS2 = $('#qS2'), qStep = 1, qBack = $('#qBack');
+  function goStep(n) {
+    qStep = n; qForm.classList.toggle('is2', n === 2); $('#qCard').classList.toggle('is2', n === 2);
+    qS1.inert = n === 2; qS2.inert = n === 1; qS1.setAttribute('aria-hidden', n === 2); qS2.setAttribute('aria-hidden', n === 1);
+    qBack.tabIndex = n === 2 ? 0 : -1; $('#qStepTxt').textContent = n + ' of 2'; $('#qBar').style.width = n * 50 + '%';
+    setTimeout(function () { var t = n === 2 ? $('input[name=issue]', qS2) : $('#qNext'); if (t) t.focus({ preventScroll: true }); }, rm ? 0 : 450);
+  }
+  qBack.addEventListener('click', function () { goStep(1); });
   qForm.addEventListener('submit', function (e) {
-    e.preventDefault(); var bad = false, iss = qForm.elements.issue.value, oth = qForm.elements.other.value.trim();
+    e.preventDefault();
+    if (qStep === 1) { if (qF.validate()) goStep(2); return; }
+    var bad = false, iss = qForm.elements.issue.value, oth = qForm.elements.other.value.trim();
     if (!iss) { $('[data-for=issue]', qForm).textContent = 'Pick what’s going on'; bad = true; }
     if (iss === 'Other' && !oth) { $('[data-for=other]', qForm).textContent = 'Tell us a little about it'; bad = true; } else $('[data-for=other]', qForm).textContent = '';
-    if (!qF.validate()) bad = true;
-    if (bad) { if (!iss) qChips.scrollIntoView({ block: 'center', behavior: rm ? 'auto' : 'smooth' }); return; }
+    if (bad) return;
+    if (!qF.validate()) { goStep(1); return; }
     var v = qF.values(), sms = qForm.elements.sms.checked, issue = iss === 'Other' ? 'Other: ' + oth : iss;
     var tags = ['Quote Request', 'Request: ' + iss]; if (sms) tags.push('SMS consent'); if (v.phoneVerified) tags.push('Phone verified');
     var payload = { source: 'Quote request form', company: company, town: town, requestType: 'Quote request', issue: issue, contact: Object.assign(v, { preferredContact: sms ? 'Text' : 'Call', smsConsent: sms, smsConsentText: sms ? smsText : '', smsConsentAt: sms ? new Date().toISOString() : '' }), tags: tags, page: location.href.split('#')[0], submittedAt: new Date().toISOString() };

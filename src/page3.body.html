@@ -2,7 +2,7 @@
 <header class="hdr" id="hdr"><div class="wrap">
   <a href="#top" data-logo aria-label="Home"></a>
   <nav class="nav" id="nav">
-    <a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#reviews">Reviews</a><a href="#area">Service Area</a><a href="#contact">Contact</a>
+    <a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#reviews">Reviews</a><a href="#area">Service Area</a><a href="#" data-faq-link>FAQs</a><a href="#contact">Contact</a>
   </nav>
   <div class="hinfo"><a href="#" data-call data-phone-text></a><span data-hours></span></div>
   <a class="btn go" href="#" data-call><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>Call Now</span></a>
@@ -90,12 +90,7 @@
   </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="faqH">
-  <div class="wrap">
-    <div class="head c" data-reveal><span class="eyebrow">Straight answers</span><h2 class="h2" id="faqH">Frequently asked questions</h2></div>
-    <div class="faq" id="faqList" data-reveal></div>
-  </div>
-</section>
+
 
 <section class="sec dk" id="contact">
   <div class="wrap cg">
@@ -111,34 +106,47 @@
       <div class="next">
         <h3>What happens next</h3>
         <ol>
-          <li><span class="n">1</span><div><b>We call or text you back</b><span>We reach out to talk through what's going on.</span></div></li>
-          <li><span class="n">2</span><div><b>We confirm a time</b><span>You pick a window that works for you.</span></div></li>
-          <li><span class="n">3</span><div><b>A technician arrives</b><span>They look at the problem and walk you through your options.</span></div></li>
+          <li><span class="n">1</span><div><b data-n="1">We reach out</b><span>We call or text you back to talk through what's going on.</span></div></li>
+          <li><span class="n">2</span><div><b data-n="2">We confirm a time</b><span>You pick a window that works for you.</span></div></li>
+          <li><span class="n">3</span><div><b data-n="3">A technician arrives</b><span>They look at the problem and walk you through your options.</span></div></li>
         </ol>
       </div>
       <div class="ctb"><div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed and insured</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Upfront pricing</span></div>
       <a class="btn go lg" href="#" data-call>Call Now</a></div>
     </div>
-    <div class="card" data-reveal style="--d:120ms">
-      <h3>Request a quote</h3>
-      <p class="mut">Tell us what's going on and we'll get back to you.</p>
+    <div class="card" id="qCard" data-reveal style="--d:120ms">
+      <div class="qhead"><h3>Request a quote</h3><div class="stepi" id="qInd" aria-live="polite"><button type="button" class="qback" id="qBack" tabindex="-1">&lsaquo; Back</button><span id="qStepTxt">1 of 2</span><div class="bar" aria-hidden="true"><i id="qBar"></i></div></div></div>
       <!-- ===== GHL FORM SLOT (quote request): paste your GHL Form embed code inside this div. The built-in form below hides automatically once code is pasted. ===== -->
       <div class="slot" id="ghl-form-quote"></div>
-      <form class="demo-form fg" id="qForm" data-demo-form novalidate>
-        <div><span class="lbl">What's going on?</span><div class="qchips" id="qChips" role="radiogroup" aria-label="What's going on?"></div><div class="err" data-for="issue"></div>
-          <div id="qOther" hidden style="margin-top:12px"><input class="fi" name="other" placeholder="Tell us what's going on" maxlength="160" aria-label="Describe the issue"><div class="err" data-for="other"></div></div></div>
-        <div class="fgrp" id="qFields"></div>
-        <label class="ck"><input type="checkbox" name="sms"><span id="smsTxt"></span></label>
-        <button class="btn go lg" type="submit">Request a Quote</button>
+      <form class="demo-form" id="qForm" data-demo-form novalidate>
+        <div class="qsteps">
+          <div class="stp s1" id="qS1">
+            <div class="fgrp" id="qFields"></div>
+            <label class="ck"><input type="checkbox" name="sms"><span id="smsTxt"></span></label>
+            <button class="btn go lg" type="submit" id="qNext">Continue</button>
+          </div>
+          <div class="stp s2" id="qS2" aria-hidden="true" inert>
+            <div><span class="lbl">What's going on?</span><div class="qchips" id="qChips" role="radiogroup" aria-label="What's going on?"></div><div class="err" data-for="issue"></div>
+              <div id="qOther" hidden style="margin-top:12px"><input class="fi" name="other" placeholder="Tell us what's going on" maxlength="160" aria-label="Describe the issue"><div class="err" data-for="other"></div></div></div>
+            <button class="btn go lg" type="submit">Request a Quote</button>
+          </div>
+        </div>
       </form>
       <div class="ok"><h3>Thanks, we got it.</h3><p style="color:var(--slate);margin:0">Demo preview: this form isn't connected yet, so nothing was sent.</p></div>
     </div>
   </div>
 </section>
 
+<section class="sec faqs" id="faq" aria-labelledby="faqH">
+  <div class="wrap">
+    <div class="head c" data-reveal><h2 class="h2" id="faqH">Common questions</h2></div>
+    <div class="faq" data-reveal><div class="faql" id="faqList"></div><a class="faqmore" href="faq.html" data-faq-link>See all FAQs</a></div>
+  </div>
+</section>
+
 <footer class="foot"><div class="wrap">
   <div class="tp"><a data-logo-lt href="#top" aria-label="Home"></a>
-    <nav><a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#area">Service Area</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#" data-call data-phone-text></a></nav></div>
+    <nav><a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#area">Service Area</a><a href="#" data-faq-link>FAQs</a><a href="#contact">Contact</a><a href="#" data-call data-phone-text></a></nav></div>
   <address class="nap" id="nap"></address>
   <div class="bt"><span id="copy"></span><a href="https://www.arkvesselai.com" target="_blank" rel="noopener">Website by ArkVessel AI</a></div>
 </div></footer>

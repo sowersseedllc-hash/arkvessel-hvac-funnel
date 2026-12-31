@@ -36,3 +36,7 @@ Page 3 builds, from the same values it displays (company, town, state, phone, ad
 - Demo (GitHub Pages): everything is injected in the browser from the link params; the preview doc keeps `noindex`.
 - Client build (GHL): fill `CONFIG.company/town/state/siteUrl/logoUrl/ogImage` (and set `reviewsReal` only with real reviews), then run `node tools/export-aeo.mjs "<page url>" ghl/aeo-head-<client>.html` and paste the output into the GHL page's Head code. The page sees the static `#arkLD` and does not add a second copy. Set the GHL page language to English (US) and leave "noindex" off.
 - Service-card photo alt text must be updated when the six photos are swapped.
+
+## FAQ page and 2-step quote form (page 3)
+- Page 3 shows five FAQs under the Get in touch section with a 'See all FAQs' link; the full personalized list is the separate page `faq.html` (built from `src/faq.body.html` + `src/faq.js`; the question text lives once in `src/faqdata.js` and feeds both pages and both FAQPage schemas). Set `CONFIG.faqUrl` on page 3 and `CONFIG.homeUrl` on the FAQ page for GHL (see `ghl/EXTENSION-PROMPT-FAQ.md`). faq.js duplicates the small param/logo/schema helpers from demo.js; keep them in step.
+- The quote card is two steps in one fixed-height card: step 1 contact (name, phone + code, email, address, SMS consent), step 2 problem chips and submit. On desktop the dark contact section is set to exactly the hero's height by JS (`fitContact`).
