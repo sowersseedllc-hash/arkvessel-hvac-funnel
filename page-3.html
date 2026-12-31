@@ -260,7 +260,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
    'Whether you need an emergency repair, a replacement quote, or a maintenance plan that helps you avoid breakdowns, give ' + company + ' a call. We will walk you through your options and let you decide what makes sense for your home and budget.'
   ].forEach(function (t) { var p = document.createElement('p'); p.textContent = t; ip.appendChild(p); });
   txt('#valYears', yearsTxt);
-  if (license) { txt('#valLic', /^(lic|ca |#)/i.test(license) ? license : '#' + license.replace(/^#/, '')); $('#factLic').hidden = false; }
+  if (license) { txt('#valLic', license.replace(/^#\s*/, '')); $('#factLic').hidden = false; }
   txt('#areaH', town ? 'Serving ' + town + ' and surrounding communities' : 'Serving our local area');
   txt('#areaP', town ? company + ' proudly serves ' + town + ' and the surrounding communities with fast, dependable heating and cooling service.' : company + ' provides heating and cooling repair, installation, and maintenance to homeowners throughout our service area.');
   if (town) { $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(town + (state ? ', ' + state : '')) + '&z=11&output=embed'; }
