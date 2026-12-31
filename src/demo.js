@@ -119,8 +119,8 @@
   if (license) { txt('#valLic', license.replace(/^#\s*/, '')); $('#factLic').hidden = false; }
   txt('#areaH', town ? 'Serving ' + town + ' and surrounding communities' : 'Serving our local area');
   txt('#areaP', town ? company + ' proudly serves ' + town + ' and the surrounding communities with fast, dependable heating and cooling service.' : company + ' provides heating and cooling repair, installation, and maintenance to homeowners throughout our service area.');
-  if (town) { $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(town + (state ? ', ' + state : '')) + '&z=11&output=embed'; }
-  else { $('#mapBox').hidden = true; $('#areaWrap').classList.add('solo'); }
+  if (town) { /* the map src is set below, once state names are known (needs ST) */ }
+  else { $('#mapCol').hidden = true; $('#areaWrap').classList.add('solo'); }
   txt('#callH', 'Call ' + company + '. We’ll be there!');
   txt('#copy', '© ' + new Date().getFullYear() + ' ' + company + '. All rights reserved.');
   txt('#esName', NAME + ' at ' + company);
@@ -203,6 +203,15 @@
   /* ===== shared contact fields: name, mobile + text-code verification, email (required), address with type-ahead ===== */
   var ST = { Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO', Connecticut: 'CT', Delaware: 'DE', 'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL', Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA', Maine: 'ME', Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN', Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE', Nevada: 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR', Pennsylvania: 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT', Vermont: 'VT', Virginia: 'VA', Washington: 'WA', 'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY' };
   var DEMO_CODE = '123456', biasP = null;
+  /* ===== service-area map: ALWAYS a city query ("Chico, CA"), never the bare word, which Google reads as a business (Chico's clothing in Scottsdale).
+     State comes from &state= (2 letters or the full name). With no state we ask for "City, USA". No pins, just the locality. ===== */
+  if (town) {
+    var stFull = String(P.state || '').toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+    if (!state && ST[stFull]) state = ST[stFull];
+    var cityQ = town + ', ' + (state || 'USA');
+    $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(cityQ) + '&z=11&output=embed&hl=en';
+    $('#mapOpen').textContent = 'Open ' + cityQ + ' in Maps'; $('#mapOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cityQ);
+  }
   /* Address suggestions use the free Photon / OpenStreetMap geocoder (no key, no billing). */
   function bias() {
     if (biasP) return biasP; if (!town) return (biasP = Promise.resolve(null));
