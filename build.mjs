@@ -41,10 +41,11 @@ function scope(css) {
 const pages = [
   { f: 'page-1', t: 'ArkVessel AI | Safe passage', css: ['ark.css'], body: 'page1.body.html', js: ['motion.js', 'ark.js'], next: '/hvac-step-2' },
   { f: 'page-2', t: 'ArkVessel AI | Let\'s build the systems that carry it', css: ['ark.css'], body: 'page2.body.html', js: ['motion.js', 'ark.js'], next: '/hvac-step-3' },
-  { f: 'page-3', t: 'Your website preview', css: ['demo.css'], body: 'page3.body.html', js: ['demo.js', 'motion.js'] },
+  { f: 'page-3', t: 'Your website preview', css: ['demo.css'], body: 'page3.body.html', js: ['demo.js'] },
 ];
 fs.mkdirSync(path.join(R, 'ghl'), { recursive: true });
 for (const p of pages) {
+  if (process.env.PAGE && process.env.PAGE !== p.f) continue;
   if (!fs.existsSync(path.join(R, 'src', p.body))) { console.log('skip', p.f); continue; }
   const css = scope(p.css.map(rd).join('\n'));
   const js = p.js.map(rd).join('\n;\n');
