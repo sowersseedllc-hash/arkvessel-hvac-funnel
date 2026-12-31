@@ -367,3 +367,15 @@ textarea.fi{height:96px;padding:12px 14px;resize:vertical}
 .faqpg{padding:clamp(28px,4vw,48px) 0}.faqpg .faq{margin-top:0}
 .fmore{text-align:center}.fmore .lead{margin:10px auto 20px}.fmore .cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 .nav a[aria-current=page]{color:var(--ac)}
+
+/* long business names: header/footer wordmarks wrap within a max width, the van decal scales as one block */
+.hdr .logo{max-width:270px}.foot .logo{max-width:360px}
+.hdr .wm,.foot .wm{max-width:100%}.hdr .wm b,.foot .wm b,.hdr .wm small,.foot .wm small{white-space:normal;line-height:1.15}
+.nav a,.hinfo a,.hinfo span{white-space:nowrap}.hdr .wrap>a[data-logo]{flex:0 1 auto;min-width:0}
+.vl .vi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transform-origin:50% 50%}
+.vl .wm{max-width:380px;text-align:left}.vl .wm b,.vl .wm small{white-space:normal;line-height:1.12}
+@media(max-width:1180px){.hdr .logo{max-width:230px}}@media(max-width:620px){.hdr .logo{max-width:190px}}
+.logo.long .wm small{display:none}.logo.long .wm b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;white-space:normal;line-height:1.12}
+.hdr .logo.long .wm b{font-size:14px;letter-spacing:.03em}.hdr .logo.long{max-width:260px}
+.vl .logo.long .wm b{font-size:30px}.vl .logo.long .wm{max-width:430px}
+@media(max-width:820px){.card .adr .lnk{min-height:36px;top:-12px;padding-left:14px}}

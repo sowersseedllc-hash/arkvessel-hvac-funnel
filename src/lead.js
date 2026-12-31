@@ -24,7 +24,7 @@
     var i = kv.indexOf('='); if (i < 1) return;
     var k = kv.slice(0, i).toLowerCase(), v = kv.slice(i + 1).replace(/\+/g, ' ');
     try { v = decodeURIComponent(v); } catch (e) { v = v.replace(/%26/gi, '&').replace(/%27/g, "'").replace(/%20/g, ' '); }
-    P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, (k === 'company' || k === 'business' || k === 'name') ? 120 : 80);
   });
   var company = P.company || P.business || P.name || '', co = company || 'your company';
   var town = P.town || P.city || '';
