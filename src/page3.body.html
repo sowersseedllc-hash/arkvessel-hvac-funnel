@@ -11,7 +11,7 @@
 <a id="top"></a>
 
 <section class="hero" id="hero">
-  <div class="ph"><div class="ph-in" id="phIn"><img src="__A__/hvac/van-hero.jpg" alt="Company service van parked on a city street" width="1600" height="900" fetchpriority="high" decoding="async"><div class="vl" id="vanLogo" aria-hidden="true"></div></div></div>
+  <div class="ph"><div class="ph-in" id="phIn"><img id="heroImg" src="__A__/hvac/van-hero.jpg" srcset="__A__/hvac/van-hero-800.jpg 800w, __A__/hvac/van-hero.jpg 1600w" sizes="(max-width:900px) 100vw, 64vw" alt="Company service van parked on a city street" width="1600" height="900" fetchpriority="high" decoding="async"><div class="vl" id="vanLogo" aria-hidden="true"></div></div></div>
   <div class="wrap">
     <div class="tx">
       <h1 id="h1">Fast, Reliable AC Repair &amp; Installation</h1>
@@ -38,7 +38,7 @@
       </div>
       <div class="cta" style="margin-top:26px"><a class="btn go" href="#contact">Request a Service Call</a></div>
     </div>
-    <div class="pic" data-reveal style="--d:120ms"><img src="__A__/hvac/tech-crop.jpg" alt="Technician inspecting an outdoor air conditioner at a home" loading="lazy" decoding="async" width="682" height="605"><div class="cl" id="chestLogo" aria-hidden="true"></div></div>
+    <div class="pic" data-reveal style="--d:120ms"><img id="techImg" src="__A__/hvac/tech-crop.jpg" alt="Technician inspecting an outdoor air conditioner at a home" loading="lazy" decoding="async" width="682" height="605"><div class="cl" id="chestLogo" aria-hidden="true"></div></div>
   </div>
 </section>
 
@@ -90,6 +90,13 @@
   </div>
 </section>
 
+<section class="sec" id="faq" aria-labelledby="faqH">
+  <div class="wrap">
+    <div class="head c" data-reveal><span class="eyebrow">Straight answers</span><h2 class="h2" id="faqH">Frequently asked questions</h2></div>
+    <div class="faq" id="faqList" data-reveal></div>
+  </div>
+</section>
+
 <section class="sec dk" id="contact">
   <div class="wrap cg">
     <div class="ctl" data-reveal>
@@ -131,7 +138,8 @@
 
 <footer class="foot"><div class="wrap">
   <div class="tp"><a data-logo-lt href="#top" aria-label="Home"></a>
-    <nav><a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#area">Service Area</a><a href="#contact">Contact</a><a href="#" data-call data-phone-text></a></nav></div>
+    <nav><a href="#services">Services</a><a href="#why">Why Choose Us</a><a href="#area">Service Area</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="#" data-call data-phone-text></a></nav></div>
+  <address class="nap" id="nap"></address>
   <div class="bt"><span id="copy"></span><a href="https://www.arkvesselai.com" target="_blank" rel="noopener">Website by ArkVessel AI</a></div>
 </div></footer>
 

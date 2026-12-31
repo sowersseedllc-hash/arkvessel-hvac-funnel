@@ -28,3 +28,11 @@ Motion: scroll reveals ~2s with 12px travel, 300ms staggers, 800ms hovers, curso
 - Page 4 config (top of `lead.js`): `callNumber` (must match page 3) and `bookUrl`. The conversation is scripted front-end only; no SMS is sent.
 - GHL paste prompt: `ghl/EXTENSION-PROMPT-PAGE4.md`.
 - Page 4 also has a 'Test the AI receptionist' section: a Call the AI now button (Vu's number) and a 'Have the AI call me' form (consent required). Hook: `aiCallWebhookUrl` in `lead.js` (or `window.ARK_LEAD_ONCALL` / the `ark-aicall-request` event). Build the workflow draft with `ghl/EXTENSION-PROMPT-AICALL.md`.
+
+## AEO (answer engine optimization), standing rule for every site
+
+Page 3 builds, from the same values it displays (company, town, state, phone, address, email, hours, license): title, meta description, canonical, Open Graph and Twitter tags, JSON-LD (HVACBusiness with telephone, address, areaServed, openingHoursSpecification; six Service nodes; FAQPage; BreadcrumbList; WebPage), a nine-question answer-first FAQ (40 to 60 word answers that name the company and city), footer NAP, and descriptive image alt text. One H1; H2 per section; H3 inside.
+- Review and AggregateRating schema are emitted only when `CONFIG.reviewsReal=true` AND the REVIEWS entries carry a `rating` (plus `CONFIG.rating`/`reviewCount` for the aggregate). Sample reviews are never marked up.
+- Demo (GitHub Pages): everything is injected in the browser from the link params; the preview doc keeps `noindex`.
+- Client build (GHL): fill `CONFIG.company/town/state/siteUrl/logoUrl/ogImage` (and set `reviewsReal` only with real reviews), then run `node tools/export-aeo.mjs "<page url>" ghl/aeo-head-<client>.html` and paste the output into the GHL page's Head code. The page sees the static `#arkLD` and does not add a second copy. Set the GHL page language to English (US) and leave "noindex" off.
+- Service-card photo alt text must be updated when the six photos are swapped.

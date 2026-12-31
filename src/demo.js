@@ -17,7 +17,15 @@
     license: '',                     /* license number; hidden when empty; a link can set &license= */
     bookUrl: '',                     /* calendar link for "Book a Time" (blank = scrolls to the quote form) */
     leadUrl: '',                     /* where the owner lands after submitting (page 4). Blank = page-4.html next to this page. In GHL set to the page 4 funnel step path, e.g. '/hvac-step-4'. Params pass through automatically. */
-    webhookUrl: ''                   /* GHL inbound webhook (Workflow trigger) that receives leads. Blank = demo mode, nothing is sent. */
+    webhookUrl: '',                  /* GHL inbound webhook (Workflow trigger) that receives leads. Blank = demo mode, nothing is sent. */
+    /* --- per-client build (AEO / search). Fill these in the client's copy; links can still override company/town/state/phone/address/etc. --- */
+    company: '', town: '', state: '',
+    siteUrl: '',                     /* canonical URL of the live page, e.g. 'https://www.coolbreezehvac.com/'. Blank = this page's own URL (no query string). */
+    logoUrl: '',                     /* absolute URL of the business logo image (schema logo). Omitted when blank. */
+    ogImage: '',                     /* absolute URL of the social share image. Blank = the hero photo. */
+    priceRange: '',                  /* e.g. '$$'. Omitted when blank. */
+    reviewsReal: false,              /* set true ONLY after the REVIEWS array below holds the business's real reviews (each with a rating). Sample reviews are never put in schema. */
+    rating: '', reviewCount: ''      /* aggregate rating from a real review source, e.g. rating '4.9', reviewCount '87'. Both required for AggregateRating. */
   };
 
   /* ===== SAMPLE REVIEWS (marquee). These are placeholders for prospect demos. Replace this array with the business's real reviews at the client build,
@@ -44,8 +52,8 @@
   });
   function fmtPhone(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : (s || ''); }
   function telOf(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
-  var company = P.company || P.business || P.name || 'Your Company Heating & Air';
-  var town = P.town || P.city || '', state = /^[a-z]{2}$/i.test(P.state || '') ? P.state.toUpperCase() : '';
+  var company = P.company || P.business || P.name || CONFIG.company || 'Your Company Heating & Air';
+  var town = P.town || P.city || CONFIG.town || '', state = /^[a-z]{2}$/i.test(P.state || CONFIG.state || '') ? (P.state || CONFIG.state).toUpperCase() : '';
   var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
   var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);
   var email = P.email || CONFIG.email, address = P.address || CONFIG.address, hours = P.hours || CONFIG.hours || 'Mon-Fri 8:00 AM - 5:00 PM';
@@ -209,6 +217,102 @@
     $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(cityQ) + '&z=11&output=embed&hl=en';
     $('#mapOpen').textContent = 'Open ' + cityQ + ' in Maps'; $('#mapOpen').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cityQ);
   }
+  /* ===== AEO (answer engine optimization): answer-first FAQ, per-business head tags and JSON-LD schema, all built from the same values the page shows
+     (company, town, state, phone, address, hours). On the demo this runs in the browser; for a client, run tools/export-aeo.mjs to get the same tags as static HTML. ===== */
+  var loc = town ? town + (state ? ', ' + state : '') : '', inT = town ? ' in ' + town : '';
+  var FAQ = [
+    ['How much does AC repair cost' + inT + '?', 'The cost depends on what is actually wrong, so ' + company + ' confirms pricing after a technician diagnoses your system. We do not guess over the phone. You will hear the cause, your repair options and the price before any work begins, and then you decide whether to go ahead.'],
+    ['Does ' + company + ' offer same-day AC repair' + inT + '?', 'Same-day appointments are often available' + (town ? ' for ' + town + ' homeowners' : '') + ', depending on that day\u2019s schedule and how urgent the problem is. Call ' + company + ' at ' + phoneDisp + ' and we will tell you the earliest time a technician can reach your home. If today is full, we will offer the next available window.'],
+    ['What should I do if my AC stops cooling?', 'First confirm the thermostat is set to cool, check your breaker, and replace a dirty air filter. If the air is still warm, turn the system off so it does not run in a bad state, and call ' + company + ' at ' + phoneDisp + '. A technician can diagnose the cause and explain your options.'],
+    ['Should I repair or replace my air conditioner?', 'It depends on the age of the system, how often it breaks down and what the repair involves. A technician from ' + company + ' will inspect your equipment, explain what they found in plain language and go over both options with you' + inT + '. If a repair is the smart choice, we will say so.'],
+    ['How often should I have my heating and cooling system serviced?', 'Most manufacturers recommend a professional tune-up once a year, ideally before the cooling or heating season begins. A checkup catches small problems before they become breakdowns and keeps your system efficient. ' + company + ' offers maintenance and tune-ups for homes' + inT + '. Call us to schedule one.'],
+    ['What is a ductless mini-split, and is it right for my home?', 'A ductless mini-split heats and cools one room without ductwork, which suits additions, garages and rooms that never match the rest of the house. A technician from ' + company + ' can look at your space' + inT + ' and tell you whether a mini-split or your existing system makes more sense.'],
+    ['What areas does ' + company + ' serve?', company + ' serves ' + (town ? town + ' and the surrounding communities' : 'homeowners throughout our service area') + ' with air conditioning, heating and ductwork service. Not sure whether we cover your address? Call ' + phoneDisp + ' or send a request through this page, and we will confirm right away whether we can get a technician to your home.'],
+    ['What are ' + company + '\u2019s hours, and how do I book service?', company + ' is open ' + hours + '. Call ' + phoneDisp + ', request a quote online, or use the Instant Estimate chat on this page to get started. We will call or text you back to confirm a time that works for you, and a technician arrives ready to look at the problem.'],
+    ['Is ' + company + ' licensed and insured?', 'Yes. ' + company + ' is a licensed and insured heating and cooling contractor' + (town ? ' serving ' + town : '') + (license ? ', and our license number is ' + license.replace(/^#\s*/, '') : '') + '. If you would like to see our license and insurance details before we visit, just ask when you call or when we confirm your appointment.']
+  ];
+  var faqBox = $('#faqList');
+  FAQ.forEach(function (qa, i) {
+    var d = document.createElement('details'), s = document.createElement('summary'), p = document.createElement('p');
+    s.textContent = qa[0]; p.textContent = qa[1]; if (i === 0) d.open = true;
+    d.appendChild(s); d.appendChild(p); faqBox.appendChild(d);
+  });
+
+  /* NAP (name, address, phone) in the footer, the same strings used in the header, contact block and schema */
+  (function () {
+    var n = $('#nap'); if (!n) return;
+    var b = document.createElement('strong'); b.textContent = company; n.appendChild(b);
+    var l2 = document.createElement('span'); l2.textContent = address || (loc ? 'Serving ' + loc : ''); if (l2.textContent) n.appendChild(l2);
+    var a = document.createElement('a'); a.href = phoneTel; a.textContent = phoneDisp; n.appendChild(a);
+  })();
+  $('#heroImg').alt = company + ' service van' + (loc ? ' serving ' + loc : '');
+  $('#techImg').alt = company + ' technician inspecting an outdoor air conditioner at a home' + inT;
+
+  /* ----- head tags ----- */
+  var pageUrl = CONFIG.siteUrl || window.location.href.split(/[?#]/)[0];
+  var ogImg = CONFIG.ogImage || ($('#heroImg') ? $('#heroImg').src : '');
+  var titleStr = company + ' | AC Repair & Heating' + (loc ? ' in ' + loc : '');
+  var descStr = (function () {
+    var svc = 'AC repair, installation, furnace service, tune-ups, ductwork and ductless mini-splits', where = loc ? ' in ' + loc : '';
+    var c = [company + ' provides ' + svc + where + '. Call ' + phoneDisp + ' or request a quote online.', company + ' provides ' + svc + where + '. Call ' + phoneDisp + '.', company + ' provides AC repair, heating and installation' + where + '. Call ' + phoneDisp + '.'];
+    for (var i = 0; i < c.length; i++) if (c[i].length <= 158) return c[i];
+    return c[2].slice(0, 155).replace(/\s+\S*$/, '') + '...';
+  })();
+  function headEl(sel, tag, attrs) { var e = document.head.querySelector(sel); if (!e) { e = document.createElement(tag); document.head.appendChild(e); } for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function metaN(n, c) { headEl('meta[name="' + n + '"]', 'meta', { name: n, content: c }); }
+  function metaP(p, c) { headEl('meta[property="' + p + '"]', 'meta', { property: p, content: c }); }
+  document.title = titleStr;
+  if (!document.documentElement.getAttribute('lang')) document.documentElement.setAttribute('lang', 'en-US');
+  metaN('description', descStr);
+  headEl('link[rel="canonical"]', 'link', { rel: 'canonical', href: pageUrl });
+  metaP('og:type', 'website'); metaP('og:site_name', company); metaP('og:locale', 'en_US'); metaP('og:title', titleStr); metaP('og:description', descStr); metaP('og:url', pageUrl);
+  if (ogImg) { metaP('og:image', ogImg); metaP('og:image:alt', $('#heroImg').alt); }
+  metaN('twitter:card', 'summary_large_image'); metaN('twitter:title', titleStr); metaN('twitter:description', descStr); if (ogImg) metaN('twitter:image', ogImg);
+
+  /* ----- JSON-LD ----- */
+  var stName = ''; for (var sk in ST) if (ST[sk] === state) stName = sk;
+  var tDigits = (P.phone || CONFIG.phone || callNum).replace(/\D/g, ''); if (tDigits.length === 10) tDigits = '1' + tDigits;
+  function t24(s) { var m = /^(\d{1,2})(?::(\d{2}))?\s*([ap])/i.exec(s.trim()); if (!m) return ''; var hh = (+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0); return (hh < 10 ? '0' : '') + hh + ':' + (m[2] || '00'); }
+  function hoursSpec(s) {
+    var T = '(\\d{1,2}(?::\\d{2})?\\s*[ap]\\.?m\\.?)', m = new RegExp('^([A-Za-z]{3,9})(?:\\s*(?:-|\u2013|to|through)\\s*([A-Za-z]{3,9}))?[:,]?\\s*' + T + '\\s*(?:-|\u2013|to)\\s*' + T + '$', 'i').exec((s || '').trim());
+    if (!m) return null;
+    var idx = function (x) { return ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(x.slice(0, 3).toLowerCase()); };
+    var a = idx(m[1]), z = m[2] ? idx(m[2]) : a; if (a < 0 || z < 0) return null;
+    var DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], days = [], d = a;
+    for (var n = 0; n < 7; n++) { days.push(DN[d]); if (d === z) break; d = (d + 1) % 7; }
+    var o = t24(m[3].replace(/\./g, '')), c = t24(m[4].replace(/\./g, '')); if (!o || !c) return null;
+    return { '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens: o, closes: c };
+  }
+  var svcNodes = $$('.svc').map(function (a, i) { var h3 = $('h3', a), p = $('p', a); return { '@type': 'Service', '@id': pageUrl + '#service-' + (i + 1), name: h3.textContent, serviceType: h3.textContent, description: p.textContent, provider: { '@id': pageUrl + '#business' }, areaServed: town ? { '@type': 'City', name: town } : undefined }; });
+  var biz = { '@type': 'HVACBusiness', '@id': pageUrl + '#business', name: company, url: pageUrl, description: descStr, telephone: tDigits.length === 11 ? '+' + tDigits : phoneDisp };
+  if (ogImg) biz.image = ogImg;
+  if (CONFIG.logoUrl) biz.logo = CONFIG.logoUrl;
+  if (email) biz.email = email;
+  if (CONFIG.priceRange) biz.priceRange = CONFIG.priceRange;
+  if (address || town) {
+    var ad = { '@type': 'PostalAddress', addressCountry: 'US' };
+    if (address) { ad.streetAddress = address.split(/\s*,\s*/)[0]; var zp = /\b(\d{5})(?:-\d{4})?\b/.exec(address); if (zp) ad.postalCode = zp[1]; }
+    if (town) ad.addressLocality = town; if (state) ad.addressRegion = state; biz.address = ad;
+  }
+  if (town) biz.areaServed = { '@type': 'City', name: town, containedInPlace: stName ? { '@type': 'State', name: stName } : undefined };
+  var hs = hoursSpec(hours); if (hs) biz.openingHoursSpecification = [hs];
+  biz.makesOffer = svcNodes.map(function (s) { return { '@type': 'Offer', itemOffered: { '@id': s['@id'] } }; });
+  /* Reviews and ratings are marked up ONLY when real reviews have been swapped in (CONFIG.reviewsReal) and an aggregate is supplied. Sample reviews are never marked up. */
+  if (CONFIG.reviewsReal) {
+    var rv2 = REVIEWS.filter(function (r) { return r.rating; }).map(function (r) { return { '@type': 'Review', author: { '@type': 'Person', name: r.n }, reviewRating: { '@type': 'Rating', ratingValue: String(r.rating), bestRating: '5' }, reviewBody: r.t }; });
+    if (rv2.length) biz.review = rv2;
+    if (CONFIG.rating && CONFIG.reviewCount) biz.aggregateRating = { '@type': 'AggregateRating', ratingValue: String(CONFIG.rating), reviewCount: String(CONFIG.reviewCount), bestRating: '5' };
+  }
+  var graph = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', '@id': pageUrl + '#webpage', url: pageUrl, name: titleStr, description: descStr, inLanguage: 'en-US', about: { '@id': pageUrl + '#business' }, breadcrumb: { '@id': pageUrl + '#breadcrumb' } },
+    biz
+  ].concat(svcNodes, [
+    { '@type': 'FAQPage', '@id': pageUrl + '#faq', mainEntity: FAQ.map(function (qa) { return { '@type': 'Question', name: qa[0], acceptedAnswer: { '@type': 'Answer', text: qa[1] } }; }) },
+    { '@type': 'BreadcrumbList', '@id': pageUrl + '#breadcrumb', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl }, { '@type': 'ListItem', position: 2, name: 'Services', item: pageUrl + '#services' }] }
+  ]) };
+  var ldEl = document.getElementById('arkLD');
+  if (!(ldEl && ldEl.textContent.trim())) { ldEl = document.createElement('script'); ldEl.type = 'application/ld+json'; ldEl.id = 'arkLD'; ldEl.textContent = JSON.stringify(graph); document.head.appendChild(ldEl); }
+  window.ARK_AEO = { title: titleStr, description: descStr, canonical: pageUrl, ogImage: ogImg, ogImageAlt: $('#heroImg').alt, siteName: company, ld: graph };
   /* Address suggestions use the free Photon / OpenStreetMap geocoder (no key, no billing). */
   function bias() {
     if (biasP) return biasP; if (!town) return (biasP = Promise.resolve(null));

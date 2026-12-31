@@ -43,3 +43,8 @@ STEP 5. STOP. Report back to me with: the preview link, anything that did not wo
 - Other GHL embed spots (search the code for the names): quote form `GHL FORM SLOT` (`ghl-form-quote`, with GHL's native phone verification), chat `ghl-chat-slot`.
 - The Instant Estimate assistant and the quote form are front end only until you set `CONFIG.webhookUrl` (a GHL inbound webhook) or define `window.ARK_HVAC_ONSUBMIT`. The phone "Send code" step is a demo (code 123456) until `window.ARK_HVAC_OTP = { send, verify }` is defined. Search the code for `INSTANT ESTIMATE ASSISTANT` and `shared contact fields` for the notes.
 - Address suggestions use the free Photon / OpenStreetMap geocoder (no key, no billing). Photos are Pexels stock, loaded from `sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets`.
+
+
+## Search / AEO (do NOT skip)
+- Page 3 builds its own title, meta description, canonical, Open Graph tags and JSON-LD in the browser. For a live client page, also paste the static head block generated with 
+ode tools/export-aeo.mjs (see README, AEO section) into the page's Head code, set the page language to English (US) and make sure the page is indexable. Do not publish anything beyond saving drafts.
