@@ -1,57 +1,45 @@
-# Claude browser extension prompt: place the demo website (page 3) in GHL (paste everything inside the box)
+# Claude browser extension prompt: put the new demo website (page 3) into the existing GHL funnel step (paste everything inside the box)
 
-Pages 1 and 2 are on hold. This prompt creates the funnel with ONE step only: the personalized demo website.
+Pages 1 and 2 are on hold. The prospect demo links already point at the existing funnel step preview
+`https://sites.leadconnectorhq.com/preview/sjKjoerMEtfp57i7rU2G`, so this prompt replaces the code in THAT step. It does not create a new funnel.
 
 ```
-You are helping Vu Nguyen build a NEW funnel in GoHighLevel. Work only in sub-account (location) k6YbHyfo2GHpVSBjspgA. If GoHighLevel shows a sign-in page or asks for a code, STOP and tell me; do not try to sign in for me.
+You are helping Vu Nguyen update ONE page in GoHighLevel. Work only in sub-account (location) k6YbHyfo2GHpVSBjspgA. If GoHighLevel shows a sign-in page or asks for a code, STOP and tell me; do not try to sign in for me.
 
 HARD RULES
-- Create ONE new funnel only. Do not open, edit, rename, delete or publish any existing funnel, website, page, workflow, form, calendar, contact, domain or setting.
-- Do NOT click Publish on anything. Do NOT connect a domain, send anything, add contacts, or turn on any workflow. Save only. Use Preview to check the page.
+- Change exactly ONE thing: the code inside the Custom JS/HTML element of the funnel step described below. Do not open, edit, rename, delete or publish any other funnel, step, website, page, workflow, form, calendar, contact, domain or setting.
+- Do NOT connect a domain, send anything, add contacts, or turn on any workflow.
 - Do NOT change the code I give you.
-- PAUSE when the step is built and saved, and report back. Wait for my explicit "publish" approval before doing anything else.
+- When the step is saved and checked, STOP and report back.
 
-STEP 1. Go to Sites > Funnels > New Funnel > "From scratch" (blank). Name it exactly:
-  ArkVessel - HVAC Owner Funnel
-Do not pick any template.
+STEP 1. Find the funnel step. Go to Sites > Funnels and open the funnel named "ArkVessel - HVAC Owner Funnel", then its step "Step 3 - Your Website" (path hvac-step-3). Open the step's Preview. The preview address must start with https://sites.leadconnectorhq.com/preview/sjKjoerMEtfp57i7rU2G . If the funnel or step does not exist, or the preview address is different, STOP and tell me what you found.
 
-STEP 2. Create exactly 1 step (a blank page):
-  Name "Step 3 - Your Website"     path  hvac-step-3
-(Steps 1 and 2 will be added later. Do not create them.)
-
-STEP 3. Get the code. Open this raw link in a new browser tab, press Ctrl+A then Ctrl+C to copy the whole file, then return to the builder:
+STEP 2. Copy the new code. Open this raw link in a new browser tab, press Ctrl+A then Ctrl+C to copy the whole file, and return to the builder:
   https://raw.githubusercontent.com/sowersseedllc-hash/arkvessel-hvac-funnel/main/ghl/page-3.ghl.html
 (The file is large. Copy it with the keyboard. Never retype it.)
 
-STEP 4. Open the page in the builder, then:
-  a) Delete the default empty section/row content so the page has ONE section only.
-  b) Section settings: width Full width; padding top/bottom/left/right = 0; margin = 0; background transparent. On mobile (phone view) padding must also be 0.
-  c) Row: Full width, padding 0, margin 0, 1 column. Column: padding 0, margin 0.
-  d) Add one "Custom JS/HTML" element to the column. Open its code editor, select anything inside, paste the copied file, and save the element.
-  e) Page settings (gear, "Settings"): background colour white (#FFFFFF). Set the page title to: "Your website preview".
-  f) Click Save (NOT Publish).
+STEP 3. Open the step in the builder. It should have one section > one row > one column > one "Custom JS/HTML" element. Open that element's code editor, select all of the existing code (Ctrl+A), paste the copied file over it, and save the element. Keep section/row/column settings as they are (full width, zero padding, zero margin). Page settings: background white (#FFFFFF); page title "Your website preview". Click Save. (Do not click Publish on anything else.)
 
-STEP 5. Preview the page (Preview button, not Publish; also try the mobile preview). Open the Preview URL with this ending added:
-  ?company=Cool%20Breeze%20Heating%20%26%20Air&town=Chico
+STEP 4. Check the result in Preview, in desktop and phone view. Add this ending to the Preview URL:
+  ?company=Cool%20Breeze%20Heating%20%26%20Air&town=Chico&state=CA&phone=5305550142&address=123%20Main%20St%2C%20Chico%2C%20CA%2095926&email=info%40coolbreezehvac.com&hours=Mon-Sat%207%20AM%20-%206%20PM&license=1234567&years=12
 Confirm:
-  - A top bar with the logo "cool breeze / HEATING & AIR", a phone number and a green Call Now.
-  - The hero headline "Fast, Reliable AC Repair & Installation in Chico" with a technician photo and three buttons: Call Now, Book Service, Instant Estimate.
-  - Sections in order: intro, Our Services (six cards), Why Choose Us (four items), Service Area, a dark "Call Cool Breeze Heating & Air" block with a quote form, then the footer. There is NO "What our customers say" section (it stays hidden until a reviews widget is added; that is correct).
-  - A green "Instant Estimate" button at the bottom right (on phone it appears after scrolling a little, above the sticky Call Now / Book Service bar). Clicking it opens a chat: "Hey there, I'm Billy, Cool Breeze Heating & Air's virtual assistant...".
-  - Remove "&town=Chico" from the URL: the headline must read "Fast, Reliable AC Repair & Installation" with no town and nothing broken.
-  - No horizontal scrolling on phone view, and no GoHighLevel padding or white bars around the content. If there are, fix section/row/column padding (step 4) and nothing else.
+  - Top bar: logo "cool breeze / HEATING & AIR", the phone (530) 555-0142 and the hours, and a green Call Now.
+  - Hero: headline "Fast, Reliable AC Repair & Installation in Chico" over a white service van photo with the business logo on its side panel, softly blended into the dark panel (no hard edge). No person wearing a mask anywhere.
+  - Sections in order: intro (with the technician photo wearing a small logo patch, "12 years" and "#1234567"), Our Services (six cards), Why Choose Us (four items), "What our customers say" with a slow right-to-left reviews strip and a small "Sample reviews" note, "Serving Chico and surrounding communities" with a map of Chico, then a dark contact block (address, email and hours filled in) with a quote form, then the footer.
+  - The quote form has tap buttons for the problem ("Not cooling", "Not heating", ...), Other shows a text box, email is required, the mobile number has a "Send code" step, and the address box suggests addresses as you type.
+  - Tap or inspect any "Call Now" button: it must dial (949) 345-0342 (tel:+19493450342) even though the page shows (530) 555-0142.
+  - Remove everything after the "?" so only the plain Preview URL is left: the page must still load (placeholder company name, no map, no license box, phone shown (949) 345-0342, hours Mon-Fri 8:00 AM - 5:00 PM).
+  - A green "Instant Estimate" button opens a chat that starts "Hey there, I'm Billy...".
+  - No horizontal scrolling on phone view, and no GoHighLevel padding or white bars around the content. If there are, fix section/row/column padding and nothing else.
   - If Inter font does not load (text looks like a default serif/sans), open Step settings > Tracking code > Header code and paste this line, then save:
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-STEP 6. STOP. Do not publish. Report back to me with:
-  - the builder/preview link for the step,
-  - anything that did not work or looked wrong,
-  - confirmation that you changed nothing outside the new funnel.
+STEP 5. STOP. Report back to me with: the preview link, anything that did not work or looked wrong, and confirmation that you changed nothing except that one code element (plus the page title/background if they differed).
 ```
 
 ## Notes for Vu (not part of the prompt)
-- Personalize with `?company=<name>&town=<town>`, the same format as `contact.demo_link`. A raw `&` in the company name works too, though `%26` is safest. Optional extras: `&phone=`, `&email=`.
-- Placeholders stay editable at the top of the code in the `CONFIG` block: assistant name (`Billy`), phone `(555) 010-0100`, email, address, hours, years in business, license number, booking link.
-- Three clearly marked spots to paste GHL embed code (search the pasted code for the names): quote form `GHL FORM SLOT` (`ghl-form-quote`), reviews `ghl-reviews-slot` (the whole section and nav link stay hidden until it has content), chat `ghl-chat-slot` (if filled, the built-in Instant Estimate button hides).
-- The Instant Estimate assistant is front-end only until connected: set `CONFIG.webhookUrl` (a GHL inbound webhook URL) or define `window.ARK_HVAC_ONSUBMIT`. The code also fires a `ark-estimate-submit` browser event. Search the code for `INSTANT ESTIMATE ASSISTANT` (the wiring notes are in the comment right under it).
-- The code loads photos from the public preview site (`sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets`, Pexels stock). Upload them to GHL Media and swap the URLs if you prefer to host them in GHL.
+- Link parameters (all optional): `company`, `town`, `state`, `phone` (the lead's own number, display only), `address`, `email`, `hours`, `license`, `years` (default 7), `call` (override the number the Call buttons dial). Every Call Now button dials the number in the `CONFIG.callNumber` line at the top of the code (`(949) 345-0342`).
+- Sample reviews live in one array (`REVIEWS`) at the top of the code. Replace them with the business's real reviews at the client build and delete the "Sample reviews" note. Or paste GHL's reviews widget into the `ghl-reviews-slot` spot and the strip hides itself.
+- Other GHL embed spots (search the code for the names): quote form `GHL FORM SLOT` (`ghl-form-quote`, with GHL's native phone verification), chat `ghl-chat-slot`.
+- The Instant Estimate assistant and the quote form are front end only until you set `CONFIG.webhookUrl` (a GHL inbound webhook) or define `window.ARK_HVAC_ONSUBMIT`. The phone "Send code" step is a demo (code 123456) until `window.ARK_HVAC_OTP = { send, verify }` is defined. Search the code for `INSTANT ESTIMATE ASSISTANT` and `shared contact fields` for the notes.
+- Address suggestions use the free Photon / OpenStreetMap geocoder (no key, no billing). Photos are Pexels stock, loaded from `sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets`.

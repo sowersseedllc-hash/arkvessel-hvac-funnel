@@ -1,37 +1,56 @@
 /* Personalized HVAC contractor site + Instant Estimate assistant.
-   URL params: ?company=<name>&town=<town>[&phone=<number>][&email=<address>]  (same format as contact.demo_link) */
+   URL params (all optional; same format as contact.demo_link):
+   ?company=<name>&town=<town>&state=<ST>&phone=<their number, shown on the page>&address=<..>&email=<..>&hours=<..>&license=<..>&years=<n>[&call=<number the Call buttons dial>] */
 (function () {
   var root = document.getElementById('ark'); if (!root) return;
   var $ = function (s, c) { return (c || root).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
   var rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   root.classList.add('js'); if (rm) root.classList.add('rm');
 
-  /* ===== EDIT ME: per-business defaults (company/town/phone/email can also come from URL params) ===== */
+  /* ===== EDIT ME: defaults used when the link does not carry a value ===== */
   var CONFIG = {
-    assistantName: 'Billy',    /* name of the Instant Estimate assistant */
-    phone: '(555) 010-0100',   /* placeholder number, replace with the business line (or pass ?phone=) */
-    email: '',                 /* shows in the contact block when set (or pass ?email=) */
-    address: '',               /* e.g. '123 Main St, Chico, CA 95926' */
-    hours: '',                 /* e.g. 'Mon-Sat 7am-7pm, 24/7 emergency calls' */
-    years: '',                 /* e.g. '12 years' */
-    license: '',               /* e.g. 'CA Lic. #000000' */
-    bookUrl: '',               /* GHL calendar link for "Book a Time" (blank = scrolls to the quote form) */
-    webhookUrl: ''             /* GHL inbound webhook (Workflow trigger) that receives Instant Estimate leads. Blank = demo mode, nothing is sent. */
+    assistantName: 'Billy',          /* name of the Instant Estimate assistant */
+    callNumber: '(949) 345-0342',    /* EVERY Call Now button / tel: link dials this number (the GHL Voice AI receptionist line). A link can override it with &call= */
+    phone: '',                       /* number SHOWN on the page when the link has no &phone= (blank = shows callNumber) */
+    email: '', address: '',          /* shown in the contact block when set (rows hide when empty) */
+    hours: 'Mon-Fri 8:00 AM - 5:00 PM',
+    years: '7',                      /* years in business; a link can override with &years= */
+    license: '',                     /* license number; hidden when empty; a link can set &license= */
+    bookUrl: '',                     /* calendar link for "Book a Time" (blank = scrolls to the quote form) */
+    webhookUrl: ''                   /* GHL inbound webhook (Workflow trigger) that receives leads. Blank = demo mode, nothing is sent. */
   };
 
+  /* ===== SAMPLE REVIEWS (marquee). These are placeholders for prospect demos. Replace this array with the business's real reviews at the client build,
+     then delete the "Sample reviews" note (#smpNote in the page). platform: 'google' | 'yelp' | 'bbb' ===== */
+  var REVIEWS = [
+    { n: 'Maria G.', p: 'google', t: 'Our AC quit on a hot afternoon and they got someone out the same day. The tech explained everything before starting, and the house was cool again by dinner.' },
+    { n: 'James T.', p: 'google', t: 'Honest advice. I thought I needed a whole new system and they showed me a simple repair instead. Fair price and very respectful in our home.' },
+    { n: 'Linda R.', p: 'yelp', t: 'Friendly, on time, and they cleaned up after themselves. I called to schedule a tune-up and the whole process was easy.' },
+    { n: 'Carlos M.', p: 'google', t: 'They replaced our old furnace before winter. The crew was professional and answered every question I had.' },
+    { n: 'Priya S.', p: 'bbb', t: 'Clear communication from the first call to the final walkthrough. I would recommend them to my neighbors.' },
+    { n: 'Dave K.', p: 'yelp', t: 'Strange noise from the outdoor unit. They found the problem quickly and told me exactly what it needed. No pressure at all.' },
+    { n: 'Angela W.', p: 'google', t: 'Great experience with the ductless mini-split install in our back room. Neat work and it runs quietly.' },
+    { n: 'Tom H.', p: 'bbb', t: 'Responsive and straightforward. They showed up when they said they would and fixed it right the first time.' }
+  ];
+
   /* ===== params (robust to raw & in names, + for spaces, apostrophes, bad escapes) ===== */
-  var KEYS = 'company|business|name|town|city|phone|email|utm_[a-z]+|ref|contact';
+  var KEYS = 'company|business|name|town|city|state|phone|call|email|address|hours|license|years|utm_[a-z]+|ref|contact';
   var P = {};
   (window.location.search || '').replace(/^\?/, '').split(new RegExp('&(?=(?:' + KEYS + ')=)', 'i')).forEach(function (kv) {
     var i = kv.indexOf('='); if (i < 1) return;
     var k = kv.slice(0, i).toLowerCase(), v = kv.slice(i + 1).replace(/\+/g, ' ');
     try { v = decodeURIComponent(v); } catch (e) { v = v.replace(/%26/gi, '&').replace(/%27/g, "'").replace(/%20/g, ' '); }
-    P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, k === 'address' || k === 'hours' ? 140 : 80);
   });
+  function fmtPhone(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : (s || ''); }
+  function telOf(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
   var company = P.company || P.business || P.name || 'Your Company Heating & Air';
-  var town = P.town || P.city || '';
-  var phoneDisp = P.phone || CONFIG.phone, phoneTel = 'tel:+' + (phoneDisp.replace(/\D/g, '').replace(/^1?/, '1'));
-  var email = P.email || CONFIG.email;
+  var town = P.town || P.city || '', state = /^[a-z]{2}$/i.test(P.state || '') ? P.state.toUpperCase() : '';
+  var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
+  var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);
+  var email = P.email || CONFIG.email, address = P.address || CONFIG.address, hours = P.hours || CONFIG.hours || 'Mon-Fri 8:00 AM - 5:00 PM';
+  var yrs = P.years || CONFIG.years || '7', yearsTxt = /^\d+$/.test(yrs) ? yrs + (yrs === '1' ? ' year' : ' years') : yrs;
+  var license = P.license || CONFIG.license;
   var NAME = CONFIG.assistantName || 'Billy';
 
   /* ===== logo + accent generated from the name ===== */
@@ -53,7 +72,7 @@
     var two = initials.length > 1, fillS = dark ? '#FFFFFF' : '#16212b', fillL = dark ? '#16212b' : '#FFFFFF';
     return '<svg class="mk" viewBox="0 0 64 64" aria-hidden="true">' + SH[shapeI] + ' fill="' + fillS + '"/><text x="32" y="' + (two ? 38 : 41) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="' + (two ? 23 : 30) + '" letter-spacing="-1" fill="' + fillL + '">' + initials + '</text><rect x="22" y="' + (shapeI === 3 ? 49 : 47) + '" width="20" height="3" rx="1.5" fill="var(--ac)"/></svg>';
   }
-  function esc(s) { return s.replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
   function wordmark() {
     var b = wmI === 2 ? '<em>' + esc(core[0]) + '</em>' + (core.length > 1 ? ' ' + esc(core.slice(1).join(' ')) : '') : esc(coreStr);
     return '<span class="wm"><b>' + b + '</b><small>' + esc(desc) + '</small></span>';
@@ -69,6 +88,17 @@
     document.title = company + ' | AC Repair & Heating' + (town ? ' in ' + town : '');
   } catch (e) {}
 
+  /* ===== logo printed onto the van side panel and the technician's shirt (positions are in the photo's own pixel space, scaled with the image) ===== */
+  var vl = $('#vanLogo'), cl = $('#chestLogo');
+  vl.innerHTML = logoHTML(false) + '<div class="vp">' + esc(phoneDisp) + '</div>'; cl.innerHTML = mark(false);
+  function fitOv() {
+    var pi = $('#phIn'), pc = $('.pic');
+    if (pi && pi.clientWidth) pi.style.setProperty('--s', pi.clientWidth / 1600);
+    if (pc && pc.clientWidth) pc.style.setProperty('--s', pc.clientWidth / 682);
+    var lg = $('.logo', vl); if (lg) { lg.style.transform = ''; var wd = lg.scrollWidth; if (wd > 500) { lg.style.transform = 'scale(' + (500 / wd).toFixed(3) + ')'; lg.style.transformOrigin = '50% 50%'; } }
+  }
+  fitOv(); window.addEventListener('resize', fitOv); window.addEventListener('load', fitOv); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitOv);
+
   /* ===== personalized copy (textContent only) ===== */
   function txt(sel, t) { var e = $(sel); if (e) e.textContent = t; }
   txt('#h1', town ? 'Fast, Reliable AC Repair & Installation in ' + town : 'Fast, Reliable AC Repair & Installation');
@@ -79,7 +109,12 @@
    'We repair and install air conditioners, furnaces, heat pumps and ductless systems. Every job starts the same way: we listen to what you are seeing and feeling, check the system carefully, and explain what we found in plain language before any work begins.',
    'Whether you need an emergency repair, a replacement quote, or a maintenance plan that helps you avoid breakdowns, give ' + company + ' a call. We will walk you through your options and let you decide what makes sense for your home and budget.'
   ].forEach(function (t) { var p = document.createElement('p'); p.textContent = t; ip.appendChild(p); });
-  if (town) { txt('#areaH', town + ' and surrounding communities'); txt('#areaP', company + ' proudly serves ' + town + ' and the surrounding communities with fast, dependable heating and cooling service.'); txt('#townLbl', town); } else { $('#townLbl').hidden = true; }
+  txt('#valYears', yearsTxt);
+  if (license) { txt('#valLic', /^(lic|ca |#)/i.test(license) ? license : '#' + license.replace(/^#/, '')); $('#factLic').hidden = false; }
+  txt('#areaH', town ? 'Serving ' + town + ' and surrounding communities' : 'Serving our local area');
+  txt('#areaP', town ? company + ' proudly serves ' + town + ' and the surrounding communities with fast, dependable heating and cooling service.' : company + ' provides heating and cooling repair, installation, and maintenance to homeowners throughout our service area.');
+  if (town) { $('#mapFrame').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(town + (state ? ', ' + state : '')) + '&z=11&output=embed'; }
+  else { $('#mapBox').hidden = true; $('#areaWrap').classList.add('solo'); }
   txt('#callH', 'Call ' + company + '. We’ll be there!');
   txt('#copy', '© ' + new Date().getFullYear() + ' ' + company + '. All rights reserved.');
   txt('#esName', NAME + ' at ' + company);
@@ -87,39 +122,203 @@
   txt('#smsTxt', smsText);
   $$('[data-call]').forEach(function (a) { a.setAttribute('href', phoneTel); });
   $$('[data-phone-text]').forEach(function (a) { a.textContent = phoneDisp; });
-  $$('[data-hours]').forEach(function (a) { a.textContent = CONFIG.hours || 'Call for same-day availability'; });
-  function fillCI(sel, val, href) { var e = $(sel); e.textContent = ''; if (val) { if (href) { var a = document.createElement('a'); a.href = href; a.textContent = val; e.appendChild(a); } else e.textContent = val; } else { var s = document.createElement('span'); s.className = 'empty'; s.textContent = e.getAttribute('data-ph'); e.appendChild(s); } }
-  $('#ciAddr').setAttribute('data-ph', 'Add your address'); $('#ciMail').setAttribute('data-ph', 'Add your email'); $('#ciHours').setAttribute('data-ph', 'Add your hours');
-  fillCI('#ciAddr', CONFIG.address); fillCI('#ciMail', email, email ? 'mailto:' + email : ''); fillCI('#ciHours', CONFIG.hours);
-  $$('[data-cfg]').forEach(function (el) { var v = CONFIG[el.getAttribute('data-cfg')]; if (v) { el.textContent = v; el.classList.remove('empty'); } });
+  $$('[data-hours]').forEach(function (a) { a.textContent = hours; });
+  function fillCI(li, sp, val, href) { var e = $(sp); if (!val) { $(li).hidden = true; return; } e.textContent = ''; if (href) { var a = document.createElement('a'); a.href = href; a.textContent = val; e.appendChild(a); } else e.textContent = val; }
+  fillCI('#liAddr', '#ciAddr', address); fillCI('#liMail', '#ciMail', email, email ? 'mailto:' + email : ''); fillCI('#liHours', '#ciHours', hours);
 
-  /* ===== header, reveal, slots, forms ===== */
+  /* ===== header, slow cinematic reveals, barely-there parallax ===== */
   if (!rm) document.documentElement.style.scrollBehavior = 'smooth';
   var nav = $('#nav'), mbtn = $('#mbtn');
   mbtn.addEventListener('click', function () { var o = nav.classList.toggle('open'); mbtn.setAttribute('aria-expanded', o); });
   $$('#nav a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); }); });
   var rv = $$('[data-reveal]');
   if (rm || !('IntersectionObserver' in window)) rv.forEach(function (e) { e.classList.add('in'); });
-  else { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1, rootMargin: '0px 0px -5% 0px' }); rv.forEach(function (e) { io.observe(e); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      var k = 0; es.forEach(function (e) { if (e.isIntersecting) { e.target.style.setProperty('--d', Math.min(k, 3) * 300 + 'ms'); k++; e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(function (e) { io.observe(e); });
+  }
+  var pimg = $('.ph-in img');
+  if (!rm && pimg && window.matchMedia && matchMedia('(min-width:901px)').matches) {
+    var tick = false;
+    window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; var y = window.pageYOffset; if (y < 900) pimg.style.transform = 'translate3d(0,' + Math.min(12, y * .02).toFixed(1) + 'px,0)'; }); }, { passive: true });
+  }
 
+  /* ===== reviews marquee (sample reviews, moves right to left) ===== */
+  var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>';
+  var PF = {
+    google: '<span class="pf g"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span></span></span>',
+    yelp: '<span class="pf y"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D32323" d="M12 1.5l1.7 6.6 5.6-3.8-3.4 5.8 6.6 1.5-6.6 1.7 3.4 5.7-5.6-3.7L12 22.5l-1.7-6.6-5.6 3.7 3.4-5.7-6.6-1.7 6.6-1.5-3.4-5.8 5.6 3.8z"/></svg>yelp</span>',
+    bbb: '<span class="pf b"><i>BBB</i></span>'
+  };
+  function reviewSet(dup) {
+    var s = document.createElement('div'); s.className = 'rset'; if (dup) s.setAttribute('aria-hidden', 'true');
+    REVIEWS.forEach(function (r) {
+      var a = document.createElement('article'); a.className = 'rc';
+      var st = document.createElement('div'); st.className = 'st'; st.setAttribute('role', 'img'); st.setAttribute('aria-label', '5 out of 5 stars'); st.innerHTML = STAR + STAR + STAR + STAR + STAR;
+      var p = document.createElement('p'); p.textContent = r.t;
+      var f = document.createElement('div'); f.className = 'ft'; var b = document.createElement('b'); b.textContent = r.n; f.appendChild(b); var pf = document.createElement('span'); pf.innerHTML = PF[r.p] || ''; f.appendChild(pf);
+      a.appendChild(st); a.appendChild(p); a.appendChild(f); s.appendChild(a);
+    });
+    return s;
+  }
+  var trk = $('#mqTrk'); trk.appendChild(reviewSet(false)); trk.appendChild(reviewSet(true));
+
+  /* ===== embed slots ===== */
   function watch(slot, cb) {
     function chk() { var live = slot.children.length > 0 || slot.textContent.trim().length > 0; if (live) slot.setAttribute('data-live', ''); else slot.removeAttribute('data-live'); if (cb) cb(live); }
     chk(); if (window.MutationObserver) new MutationObserver(chk).observe(slot, { childList: true, subtree: true, characterData: true });
   }
   $$('.slot').forEach(function (s) {
-    if (s.id === 'ghl-reviews-slot') watch(s, function (live) { $('#reviews').hidden = !live; var l = $('#nav a[href="#reviews-anchor"]'); if (l) l.hidden = !live; });
+    if (s.id === 'ghl-reviews-slot') watch(s, function (live) { $('#reviews').classList.toggle('live', live); });
     else watch(s);
   });
-  $$('[data-demo-form]').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault(); var bad = false;
-      $$('input[required]', f).forEach(function (i) {
-        var v = i.value.trim(), msg = '';
-        if (!v) msg = 'Required'; else if (i.name === 'phone' && v.replace(/\D/g, '').length < 10) msg = 'Enter a 10-digit phone number';
-        i.classList.toggle('bad', !!msg); var er = i.parentNode.querySelector('.err'); if (er) er.textContent = msg; if (msg) bad = true;
-      });
-      if (bad) return; f.hidden = true; var ok = f.nextElementSibling; if (ok && ok.classList.contains('ok')) ok.classList.add('show');
+
+  /* ===== delivering a lead (quote form + chat). Hooks for GHL: CONFIG.webhookUrl, window.ARK_HVAC_ONSUBMIT(payload, files), and the window events below ===== */
+  function connected() { return !!(window.ARK_HVAC_ONSUBMIT || CONFIG.webhookUrl); }
+  function deliver(payload, evName, files) {
+    try {
+      window.dispatchEvent(new CustomEvent(evName, { detail: Object.assign({}, payload, { fileObjects: files || [] }) }));
+      if (typeof window.ARK_HVAC_ONSUBMIT === 'function') window.ARK_HVAC_ONSUBMIT(payload, files || []);
+      if (CONFIG.webhookUrl) fetch(CONFIG.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ===== shared contact fields: name, mobile + text-code verification, email (required), address with type-ahead ===== */
+  var ST = { Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO', Connecticut: 'CT', Delaware: 'DE', 'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL', Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA', Maine: 'ME', Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN', Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE', Nevada: 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR', Pennsylvania: 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT', Vermont: 'VT', Virginia: 'VA', Washington: 'WA', 'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY' };
+  var DEMO_CODE = '123456', biasP = null;
+  /* Address suggestions use the free Photon / OpenStreetMap geocoder (no key, no billing). */
+  function bias() {
+    if (biasP) return biasP; if (!town) return (biasP = Promise.resolve(null));
+    biasP = fetch('https://photon.komoot.io/api/?lang=en&limit=1&q=' + encodeURIComponent(town + (state ? ', ' + state : ''))).then(function (r) { return r.json(); }).then(function (j) { var c = j.features && j.features[0] && j.features[0].geometry.coordinates; return c ? { lon: c[0], lat: c[1] } : null; }).catch(function () { return null; });
+    return biasP;
+  }
+  function fromFeature(ft) {
+    var p = ft.properties || {}, c = (ft.geometry && ft.geometry.coordinates) || []; if (p.countrycode && p.countrycode !== 'US') return null;
+    var street = p.housenumber ? p.housenumber + ' ' + (p.street || p.name || '') : (p.street || (p.type === 'street' ? p.name : '')); street = (street || '').trim();
+    var city = p.city || p.town || p.village || p.locality || p.district || '', st = ST[p.state] || p.state || '', zip = p.postcode || '';
+    if (!street || !city) return null;
+    return { street: street, city: city, state: st, zip: zip, lat: c[1], lon: c[0], label: street + ', ' + city + (st ? ', ' + st : '') + (zip ? ' ' + zip : '') };
+  }
+  var FIELDS_HTML = '<div data-g><label class="lbl">Full name</label><input class="fi" name="name" autocomplete="name" required><div class="err"></div></div>' +
+    '<div data-g><label class="lbl">Mobile phone</label><div class="inl"><input class="fi" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><button type="button" class="btn line sm" data-otp-send>Send code</button></div>' +
+    '<div class="otp" hidden><div class="inl" style="margin-top:8px"><input class="fi" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" aria-label="6-digit code"><button type="button" class="btn line sm" data-otp-verify>Verify</button></div><span class="hint"></span></div>' +
+    '<div class="vok" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>Mobile number verified <button type="button" class="lnk" data-change style="padding:0;min-height:0;margin-left:6px">Change</button></div><div class="err"></div></div>' +
+    '<div data-g><label class="lbl">Email</label><input class="fi" name="email" type="email" autocomplete="email" required><div class="err"></div></div>' +
+    '<div data-g class="adr"><label class="lbl">Service address</label><input class="fi" name="addr" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" placeholder="Start typing your address" required><ul class="sug" role="listbox" hidden></ul><button type="button" class="lnk" data-geo>Use my location</button><div class="err"></div></div>';
+  function mkFields(host) {
+    host.innerHTML = FIELDS_HTML;
+    var q = function (s) { return host.querySelector(s); };
+    var ph = q('[name=phone]'), send = q('[data-otp-send]'), box = q('.otp'), code = q('[name=code]'), ver = q('[data-otp-verify]'), hint = q('.hint'), vok = q('.vok');
+    var ad = q('[name=addr]'), sug = q('.sug'), geo = q('[data-geo]'), st = { verified: false, parts: null };
+    function err(inp, msg) { var g = inp.closest('[data-g]'); var er = g.querySelector('.err'); er.textContent = msg || ''; inp.classList.toggle('bad', !!msg); }
+    host.addEventListener('input', function (e) { var t = e.target; if (t.classList && t.classList.contains('bad')) err(t, ''); });
+    /* --- phone code ---
+       GHL: when this is a GHL form embed, turn on the form's native phone verification instead. For this front end, define
+       window.ARK_HVAC_OTP = { send: async function (phone) {...}, verify: async function (phone, code) { return true/false; } } (e.g. call a GHL workflow webhook that texts the code). */
+    var hook = function () { return window.ARK_HVAC_OTP && typeof window.ARK_HVAC_OTP.send === 'function' && typeof window.ARK_HVAC_OTP.verify === 'function'; };
+    var cdT = null;
+    function cooldown(n) { clearInterval(cdT); send.disabled = true; (function t() { if (n <= 0) { send.disabled = false; send.textContent = 'Resend code'; return; } send.textContent = 'Resend in ' + n + 's'; n--; cdT = setTimeout(t, 1000); })(); }
+    send.addEventListener('click', function () {
+      var d = ph.value.replace(/\D/g, ''); if (d.length < 10) { err(ph, 'Enter a 10-digit phone number'); return; } err(ph, '');
+      send.disabled = true; send.textContent = 'Sending...';
+      Promise.resolve(hook() ? window.ARK_HVAC_OTP.send(ph.value.trim()) : null).then(function () {
+        box.hidden = false; hint.textContent = hook() ? 'We texted a 6-digit code to ' + fmtPhone(ph.value) + '.' : 'Demo preview: no text is sent. Enter ' + DEMO_CODE + ' to continue.';
+        cooldown(30); if (!(window.matchMedia && matchMedia('(max-width:820px)').matches)) code.focus();
+      }).catch(function () { err(ph, 'We could not send the code. Please try again.'); send.disabled = false; send.textContent = 'Send code'; });
     });
+    ver.addEventListener('click', function () {
+      var cv = code.value.replace(/\D/g, ''); if (cv.length !== 6) { err(code, 'Enter the 6-digit code'); return; }
+      ver.disabled = true;
+      Promise.resolve(hook() ? window.ARK_HVAC_OTP.verify(ph.value.trim(), cv) : cv === DEMO_CODE).then(function (ok) {
+        ver.disabled = false;
+        if (!ok) { err(code, 'That code does not match. Try again.'); return; }
+        st.verified = true; err(code, ''); err(ph, ''); ph.readOnly = true; box.hidden = true; send.hidden = true; vok.hidden = false;
+      }).catch(function () { ver.disabled = false; err(code, 'We could not verify the code. Please try again.'); });
+    });
+    q('[data-change]').addEventListener('click', function () { st.verified = false; ph.readOnly = false; vok.hidden = true; send.hidden = false; send.disabled = false; send.textContent = 'Send code'; code.value = ''; ph.focus(); });
+    /* --- address type-ahead --- */
+    var cur = [], idx = -1, dT = null, ctl = null;
+    function hide() { sug.hidden = true; ad.setAttribute('aria-expanded', 'false'); idx = -1; }
+    function mark2() { Array.prototype.forEach.call(sug.children, function (li, i) { li.setAttribute('aria-selected', i === idx ? 'true' : 'false'); }); }
+    function pick(it) { ad.value = it.label; st.parts = it; err(ad, ''); hide(); }
+    function show(items) {
+      cur = items; sug.innerHTML = ''; if (!items.length) { hide(); return; }
+      items.forEach(function (it, i) { var li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = it.street; var sm = document.createElement('small'); sm.textContent = it.city + (it.state ? ', ' + it.state : '') + (it.zip ? ' ' + it.zip : ''); li.appendChild(sm); li.addEventListener('click', function () { pick(it); }); sug.appendChild(li); });
+      var pw = document.createElement('li'); pw.className = 'pw'; pw.textContent = 'Suggestions from OpenStreetMap'; sug.appendChild(pw);
+      sug.hidden = false; ad.setAttribute('aria-expanded', 'true'); idx = -1;
+    }
+    function run(qv, bb, box) {
+      var u = 'https://photon.komoot.io/api/?lang=en&limit=12&q=' + encodeURIComponent(qv) + (bb ? '&lat=' + bb.lat + '&lon=' + bb.lon + '&location_bias_scale=0.6' : '') + (bb && box ? '&bbox=' + [bb.lon - .9, bb.lat - .7, bb.lon + .9, bb.lat + .7].map(function (n) { return n.toFixed(4); }).join(',') : '');
+      return fetch(u, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (j) {
+        var seen = {}, out = []; (j.features || []).forEach(function (ft) { var it = fromFeature(ft); if (it && !seen[it.label]) { seen[it.label] = 1; out.push(it); } });
+        return out;
+      });
+    }
+    function search(qv) {
+      if (ctl && ctl.abort) ctl.abort(); ctl = window.AbortController ? new AbortController() : null;
+      /* look near the business's town first; only fall back to nationwide results when nothing local matches */
+      bias().then(function (bb) { return run(qv, bb, true).then(function (out) { return out.length || !bb ? out : run(qv, bb, false); }); }).then(function (out) { show(out.slice(0, 6)); }).catch(function () {});
+    }    ad.addEventListener('focus', function () { bias(); });
+    ad.addEventListener('input', function () { st.parts = null; clearTimeout(dT); var v = ad.value.trim(); if (v.length < 4) { hide(); return; } dT = setTimeout(function () { search(v); }, 320); });
+    ad.addEventListener('keydown', function (e) {
+      if (sug.hidden || !cur.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); idx = Math.min(cur.length - 1, idx + 1); mark2(); } else if (e.key === 'ArrowUp') { e.preventDefault(); idx = Math.max(0, idx - 1); mark2(); } else if (e.key === 'Enter' && idx > -1) { e.preventDefault(); pick(cur[idx]); } else if (e.key === 'Escape') { hide(); }
+    });
+    ad.addEventListener('blur', function () { setTimeout(hide, 220); });
+    geo.addEventListener('click', function () {
+      if (!navigator.geolocation) { err(ad, 'Location is not available here. Please type your address.'); return; }
+      var t0 = geo.textContent; geo.textContent = 'Finding your location...'; geo.disabled = true;
+      function done() { geo.textContent = t0; geo.disabled = false; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        fetch('https://photon.komoot.io/reverse?lang=en&limit=1&lon=' + pos.coords.longitude + '&lat=' + pos.coords.latitude).then(function (r) { return r.json(); }).then(function (j) {
+          var it = j.features && j.features[0] && fromFeature(j.features[0]); done();
+          if (it) pick(it); else err(ad, 'We could not match your location to an address. Please type it.');
+        }).catch(function () { done(); err(ad, 'We could not look up your address. Please type it.'); });
+      }, function () { done(); err(ad, 'Could not get your location. Please type your address.'); }, { timeout: 10000, maximumAge: 60000 });
+    });
+    return {
+      validate: function () {
+        var bad = null, nm = q('[name=name]'), em = q('[name=email]');
+        function flag(inp, msg) { err(inp, msg); if (msg && !bad) bad = inp; }
+        flag(nm, nm.value.trim() ? '' : 'Required');
+        var d = ph.value.replace(/\D/g, ''); flag(ph, !ph.value.trim() ? 'Required' : d.length < 10 ? 'Enter a 10-digit phone number' : !st.verified ? 'Tap Send code and verify your number' : '');
+        flag(em, !em.value.trim() ? 'Required' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim()) ? '' : 'Enter a valid email address');
+        flag(ad, ad.value.trim().length < 6 ? 'Enter your service address' : '');
+        if (bad && bad.focus) bad.focus();
+        return !bad;
+      },
+      values: function () {
+        var p = st.parts || {};
+        return { name: q('[name=name]').value.trim(), phone: ph.value.trim(), phoneVerified: st.verified, email: q('[name=email]').value.trim(), address: ad.value.trim(), addressParts: { street: p.street || '', city: p.city || '', state: p.state || '', zip: p.zip || '', lat: p.lat || null, lon: p.lon || null } };
+      }
+    };
+  }
+
+  /* ===== quote request form (tap-to-choose issue) ===== */
+  var ISSUES = ['Not cooling', 'Not heating', 'Strange noise or smell', 'Leaking water', 'New system or replacement', 'Maintenance or tune-up', 'Other'];
+  var qForm = $('#qForm'), qChips = $('#qChips'), qOther = $('#qOther'), qF = mkFields($('#qFields'));
+  ISSUES.forEach(function (t) { var l = document.createElement('label'); l.className = 'qc'; var i = document.createElement('input'); i.type = 'radio'; i.name = 'issue'; i.value = t; var s = document.createElement('span'); s.textContent = t; l.appendChild(i); l.appendChild(s); qChips.appendChild(l); });
+  qChips.addEventListener('change', function () { var v = qForm.elements.issue.value; qOther.hidden = v !== 'Other'; $('[data-for=issue]', qForm).textContent = ''; if (v === 'Other') qForm.elements.other.focus(); });
+  qForm.addEventListener('submit', function (e) {
+    e.preventDefault(); var bad = false, iss = qForm.elements.issue.value, oth = qForm.elements.other.value.trim();
+    if (!iss) { $('[data-for=issue]', qForm).textContent = 'Pick what’s going on'; bad = true; }
+    if (iss === 'Other' && !oth) { $('[data-for=other]', qForm).textContent = 'Tell us a little about it'; bad = true; } else $('[data-for=other]', qForm).textContent = '';
+    if (!qF.validate()) bad = true;
+    if (bad) { if (!iss) qChips.scrollIntoView({ block: 'center', behavior: rm ? 'auto' : 'smooth' }); return; }
+    var v = qF.values(), sms = qForm.elements.sms.checked, issue = iss === 'Other' ? 'Other: ' + oth : iss;
+    var tags = ['Quote Request', 'Request: ' + iss]; if (sms) tags.push('SMS consent'); if (v.phoneVerified) tags.push('Phone verified');
+    var payload = { source: 'Quote request form', company: company, town: town, requestType: 'Quote request', issue: issue, contact: Object.assign(v, { preferredContact: sms ? 'Text' : 'Call', smsConsent: sms, smsConsentText: sms ? smsText : '', smsConsentAt: sms ? new Date().toISOString() : '' }), tags: tags, page: location.href.split('#')[0], submittedAt: new Date().toISOString() };
+    deliver(payload, 'ark-quote-submit', []);
+    var ok = qForm.nextElementSibling; qForm.hidden = true;
+    if (ok && ok.classList.contains('ok')) {
+      ok.textContent = ''; var h3 = document.createElement('h3'); h3.textContent = 'Thanks, ' + v.name.split(/\s+/)[0] + '. We got it.'; var p1 = document.createElement('p'); p1.style.cssText = 'color:var(--slate);margin:0'; p1.textContent = 'A ' + company + ' team member will reach out shortly.';
+      ok.appendChild(h3); ok.appendChild(p1);
+      var cb = document.createElement('a'); cb.className = 'btn go'; cb.href = phoneTel; cb.textContent = 'Call Now'; ok.appendChild(cb);
+      if (!connected()) { var n = document.createElement('p'); n.className = 'note'; n.style.marginTop = '14px'; n.textContent = 'Demo preview: this form isn’t connected yet, so nothing was sent.'; ok.appendChild(n); }
+      ok.classList.add('show');
+    }
   });
 
   /* ================= INSTANT ESTIMATE ASSISTANT =================
@@ -187,34 +386,29 @@
   }
   function capture(id) {
     return new Promise(function (res) {
-      var m = el('div', 'm b wide');
-      m.innerHTML = '<form class="fg" novalidate><div><label class="lbl">Name</label><input class="fi" name="name" autocomplete="name" required><div class="err"></div></div><div><label class="lbl">Mobile phone</label><input class="fi" name="phone" autocomplete="tel" inputmode="tel" required><div class="err"></div></div><div><label class="lbl">Address or ZIP</label><input class="fi" name="addr" autocomplete="street-address" required><div class="err"></div></div><div><span class="lbl">Best way to reach you</span><div class="rad"><label><input type="radio" name="pref" value="Call" checked> Call</label><label><input type="radio" name="pref" value="Text"> Text</label></div></div><label class="ck"><input type="checkbox" name="sms"><span></span></label><div class="err" data-sms></div><button class="btn go" type="submit">Send my request</button></form>';
-      $('.ck span', m).textContent = smsText; esB.appendChild(m); sc();
-      var f = $('form', m);
+      var m = el('div', 'm b wide'), f = el('form', 'fg'); f.noValidate = true;
+      var fg = el('div', 'fgrp'); f.appendChild(fg); var F = mkFields(fg);
+      var rest = el('div', 'fgrp');
+      rest.innerHTML = '<div><span class="lbl">Best way to reach you</span><div class="rad"><label><input type="radio" name="pref" value="Call" checked> Call</label><label><input type="radio" name="pref" value="Text"> Text</label></div></div><label class="ck"><input type="checkbox" name="sms"><span></span></label><div class="err" data-sms></div><button class="btn go" type="submit">Send my request</button>';
+      f.appendChild(rest); $('.ck span', rest).textContent = smsText; m.appendChild(f); esB.appendChild(m); sc();
       f.addEventListener('submit', function (e) {
-        e.preventDefault(); var bad = false;
-        ['name', 'phone', 'addr'].forEach(function (n) {
-          var i = f.elements[n], v = i.value.trim(), msg = '';
-          if (!v) msg = 'Required'; else if (n === 'phone' && v.replace(/\D/g, '').length < 10) msg = 'Enter a 10-digit phone number';
-          i.classList.toggle('bad', !!msg); i.parentNode.querySelector('.err').textContent = msg; if (msg) bad = true;
-        });
+        e.preventDefault(); var bad = !F.validate();
         var pref = f.elements.pref.value, sms = f.elements.sms.checked, se = $('[data-sms]', m);
         if (pref === 'Text' && !sms) { se.textContent = 'Check the box to get texts, or choose Call.'; bad = true; } else se.textContent = '';
         if (bad) return;
-        var c = { name: f.elements.name.value.trim(), phone: f.elements.phone.value.trim(), address: f.elements.addr.value.trim(), preferredContact: pref, smsConsent: sms, smsConsentText: sms ? smsText : '', smsConsentAt: sms ? new Date().toISOString() : '' };
+        var c = Object.assign(F.values(), { preferredContact: pref, smsConsent: sms, smsConsentText: sms ? smsText : '', smsConsentAt: sms ? new Date().toISOString() : '' });
         m.remove(); user(c.name + ' · ' + c.phone); res(c);
       });
     });
-  }
-  var FAQS = [
-    [/hour|open|close|weekend|saturday|sunday/i, 'For our current hours, give us a call. If your heat or AC is out, call anyway and we\'ll tell you the soonest we can get there.'],
+  }  var FAQS = [
+    [/hour|open|close|weekend|saturday|sunday/i, 'Our hours are ' + hours + '. If your heat or AC is out, call anyway and we\'ll tell you the soonest we can get there.'],
     [/price|cost|how much|quote|estimate|charge|fee/i, 'Pricing depends on your system and what we find, so a tech will confirm it after a quick look. We never guess prices over chat.'],
     [/area|serve|service area|zip|near|where/i, town ? 'We serve ' + town + ' and the surrounding communities. Share your address and we\'ll confirm we cover it.' : 'We serve homeowners throughout our local area. Share your address and we\'ll confirm we cover it.'],
     [/financ|payment|monthly|credit/i, 'Financing options may be available for larger projects. A team member can go over current options with you.'],
     [/warrant|guarantee/i, 'Warranty coverage depends on the equipment and the work. A team member can explain what applies to your situation.'],
     [/emergenc|urgent|no heat|no ac|not cooling|not heating/i, 'For an emergency, calling is fastest. Tap Call Now and we\'ll get someone moving.'],
     [/maint|tune|plan|member/i, 'Our maintenance plan keeps your system tuned up twice a year with priority service. We can send you the details.'],
-    [/licens|insur/i, 'Our team can share our license and insurance details when they reach out.'],
+    [/licens|insur/i, (license ? 'Our license number is ' + license + '. ' : '') + 'Our team can share our license and insurance details when they reach out.'],
     [/filter/i, 'Filters usually need changing every 1 to 3 months, depending on the type. If you tell us your size, we can help you find the right one.']
   ];
   function faq(t) { for (var i = 0; i < FAQS.length; i++) if (FAQS[i][0].test(t)) return FAQS[i][1]; return ''; }
@@ -270,16 +464,12 @@
     var first = ct.name.split(/\s+/)[0];
     submitLead();
     await say(id, 'Thanks, ' + first + '! A ' + company + ' team member will reach out shortly.', [{ label: 'Call Now', href: ESPHONE }, { label: 'Book a Time', href: CONFIG.bookUrl || '#contact' }]);
-    if (!window.ARK_HVAC_ONSUBMIT && !CONFIG.webhookUrl) await say(id, 'Demo preview: this assistant isn’t connected yet, so nothing was sent.', null, 'small');
+    if (!connected()) await say(id, 'Demo preview: this assistant isn’t connected yet, so nothing was sent.', null, 'small');
   }
   function submitLead() {
-    var tags = ['Instant Estimate', 'Request: ' + D.requestType]; if (D.emergency) tags.push('Emergency'); if (D.contact.smsConsent) tags.push('SMS consent');
+    var tags = ['Instant Estimate', 'Request: ' + D.requestType]; if (D.emergency) tags.push('Emergency'); if (D.contact.smsConsent) tags.push('SMS consent'); if (D.contact.phoneVerified) tags.push('Phone verified');
     var payload = { source: 'Instant Estimate assistant', company: company, town: town, assistant: NAME, requestType: D.requestType, issue: D.issue || '', systemAge: D.systemAge || '', emergency: !!D.emergency, filterSize: D.filterSize || '', membershipIntent: D.membershipIntent || '', question: D.question || '', quoteText: D.quoteText || '', notes: D.notes || '', photos: D.photos, contact: D.contact, tags: tags, transcript: TR.slice(), page: location.href.split('#')[0], submittedAt: new Date().toISOString() };
-    try {
-      var ev = new CustomEvent('ark-estimate-submit', { detail: Object.assign({}, payload, { fileObjects: D.fileObjects }) }); window.dispatchEvent(ev);
-      if (typeof window.ARK_HVAC_ONSUBMIT === 'function') window.ARK_HVAC_ONSUBMIT(payload, D.fileObjects);
-      if (CONFIG.webhookUrl) fetch(CONFIG.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
-    } catch (e) {}
+    deliver(payload, 'ark-estimate-submit', D.fileObjects);
   }
   function start() {
     var id = ++RUN; esB.innerHTML = ''; pendChips = null; pendText = null; esI.placeholder = 'Type a message';
