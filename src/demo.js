@@ -73,6 +73,11 @@
     var two = initials.length > 1, fillS = dark ? '#FFFFFF' : '#16212b', fillL = dark ? '#16212b' : '#FFFFFF';
     return '<svg class="mk" viewBox="0 0 64 64" aria-hidden="true">' + SH[shapeI] + ' fill="' + fillS + '"/><text x="32" y="' + (two ? 38 : 41) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="' + (two ? 23 : 30) + '" letter-spacing="-1" fill="' + fillL + '">' + initials + '</text><rect x="22" y="' + (shapeI === 3 ? 49 : 47) + '" width="20" height="3" rx="1.5" fill="var(--ac)"/></svg>';
   }
+  /* chest logo: single-ink badge, letters knocked out, NO accent bar; thread-like grain + slight softness via an SVG filter inside the mark */
+  function chestMark() {
+    var two = initials.length > 1;
+    return '<svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><defs><filter id="arkEmb" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur in="SourceGraphic" stdDeviation=".55" result="b"/><feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="2" seed="4" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .75 0 0 0 .42" result="m"/><feComposite in="b" in2="m" operator="in"/></filter></defs><g filter="url(#arkEmb)">' + SH[shapeI] + ' fill="#1d2a36"/><text x="32" y="' + (two ? 39 : 42) + '" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="' + (two ? 25 : 32) + '" letter-spacing="-1" fill="#e9edf0">' + initials + '</text></g></svg>';
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
   function wordmark() {
     var b = wmI === 2 ? '<em>' + esc(core[0]) + '</em>' + (core.length > 1 ? ' ' + esc(core.slice(1).join(' ')) : '') : esc(coreStr);
@@ -91,7 +96,7 @@
 
   /* ===== logo printed onto the van side panel and the technician's shirt (positions are in the photo's own pixel space, scaled with the image) ===== */
   var vl = $('#vanLogo'), cl = $('#chestLogo');
-  vl.innerHTML = logoHTML(false) + '<div class="vp">' + esc(phoneDisp) + '</div>'; cl.innerHTML = mark(false);
+  vl.innerHTML = logoHTML(false) + '<div class="vp">' + esc(phoneDisp) + '</div>'; cl.innerHTML = chestMark();
   function fitOv() {
     var pi = $('#phIn'), pc = $('.pic');
     if (pi && pi.clientWidth) pi.style.setProperty('--s', pi.clientWidth / 1600);
@@ -342,7 +347,7 @@
        3) Listen for the 'ark-estimate-submit' event on window (event.detail = payload, event.detail.fileObjects = File[]).
      Photos stay in the browser; payload.photos has metadata only. Upload files.fileObjects to GHL (Media or custom field) in your hook.
      Or paste GHL's own Chat Widget / Conversation AI code into #ghl-chat-slot: this launcher hides itself automatically. */
-  var es = $('#es'), esB = $('#esB'), esF = $('#esF'), esI = $('#esI'), estL = $('#estL');
+  var es = $('#es'), esB = $('#esB'), esF = $('#esF'), esI = $('#esI'), estL = $('#estL'), estBar = $('#estBar');
   var RUN = 0, D = {}, TR = [], pendChips = null, pendText = null, started = false, ESPHONE = phoneTel;
   var small = window.matchMedia && matchMedia('(max-width:820px)').matches;
   function el(tag, cls, t) { var e = document.createElement(tag); if (cls) e.className = cls; if (t != null) e.textContent = t; return e; }
@@ -497,8 +502,8 @@
     if (small) document.documentElement.style.overflow = 'hidden';
     if (!started) { started = true; start(); }
   }
-  function closeEs() { es.classList.remove('open'); es.setAttribute('aria-hidden', 'true'); estL.hidden = chatLive(); document.documentElement.style.overflow = ''; }
-  estL.addEventListener('click', openEs); $('#esX').addEventListener('click', closeEs);
+  function closeEs() { es.classList.remove('open'); es.setAttribute('aria-hidden', 'true'); estL.hidden = chatLive(); estBar.hidden = chatLive(); document.documentElement.style.overflow = ''; }
+  estL.addEventListener('click', openEs); estBar.addEventListener('click', openEs); $('#esX').addEventListener('click', closeEs);
   $('#esRestart').addEventListener('click', start);
   $$('[data-open-est]').forEach(function (b) { b.addEventListener('click', openEs); });
   esF.addEventListener('submit', function (e) {
@@ -510,12 +515,11 @@
       user(v); var n = el('div', 'm b', 'Please pick one of the options below.'); esB.insertBefore(n, pendChips.box); sc();
     }
   });
-  function syncChat() { estL.hidden = chatLive() || es.classList.contains('open'); }
+  function syncChat() { estL.hidden = chatLive() || es.classList.contains('open'); estBar.hidden = chatLive(); }
   var cs = $('#ghl-chat-slot'); if (window.MutationObserver) new MutationObserver(syncChat).observe(cs, { childList: true, subtree: true });
   [2500, 6000].forEach(function (t) { setTimeout(syncChat, t); });
-  function waitL() { estL.classList.toggle('wait', window.innerWidth <= 820 && window.pageYOffset < 560); }
-  waitL(); window.addEventListener('scroll', waitL, { passive: true }); window.addEventListener('resize', waitL);
-  if (!rm) setTimeout(function () { if (!es.classList.contains('open')) estL.classList.add('nudge'); }, 9000);
+  estBar.hidden = chatLive();
+  if (!rm) setTimeout(function () { if (!es.classList.contains('open')) { estL.classList.add('nudge'); estBar.classList.add('nudge'); } }, 9000);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeEs(); nav.classList.remove('open'); } });
   window.ArkEstimate = { open: openEs, close: closeEs, restart: start };
 })();
