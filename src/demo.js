@@ -62,7 +62,7 @@
   var NAME = CONFIG.assistantName || 'Billy';
 
   /* ===== logo + accent generated from the name ===== */
-  var DESC = /^(heating|air|hvac|cooling|conditioning|mechanical|services?|comfort|climate|refrigeration|and|&|inc\.?|llc|co\.?|plumbing|electric)$/i;
+  var DESC = /^(heating|air|ac|a\/c|hvac|hvac-?r|hvacr|cooling|conditioning|mechanical|services?|comfort|climate|control|refrigeration|and|&|inc\.?|llc|co\.?|corp\.?|plumbing|electric|systems?|solutions?|pros?|specialists?|experts?|contractors?)$/i;
   var words = company.replace(/&/g, ' & ').split(/\s+/).filter(Boolean), ci = words.length;
   for (var w = 1; w < words.length; w++) { if (DESC.test(words[w].replace(/[,.;:]+$/, ''))) { ci = w; break; } }
   var core = words.slice(0, ci), desc = words.slice(ci).join(' ').replace(/\s*&\s*/g, ' & ').trim() || 'Heating & Cooling';
@@ -73,7 +73,11 @@
   root.style.setProperty('--ac', ac);
   root.style.setProperty('--ac-d', 'rgb(' + rr.map(function (x) { return Math.round(x * .82); }).join(',') + ')');
   root.style.setProperty('--ac-s', 'rgba(' + rr.join(',') + ',.09)');
-  var initials = core.slice(0, 2).map(function (x) { var ch = x.charAt(0).toUpperCase(); return /[A-Z0-9]/.test(ch) ? ch : ''; }).join('') || 'H';
+  var STOPW = /^(the|a|an|and|of|for|in|at|to|by|inc|llc|co|corp)$/i;
+  function bare(x) { return x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); }
+  var sig = words.filter(function (x) { var y = bare(x); return y && !STOPW.test(y) && !DESC.test(y); });
+  if (!sig.length) sig = words.filter(function (x) { var y = bare(x); return y && !STOPW.test(y); });
+  var initials = (sig.length === 1 ? (sig[0].match(/[\p{L}\p{N}]/gu) || []).slice(0, 2).join('').toUpperCase() : sig.slice(0, 2).map(function (x) { return (x.match(/[\p{L}\p{N}]/u) || [''])[0].toUpperCase(); }).join('')) || 'H';
   var shapeI = (h >>> 3) % 4, wmI = (h >>> 5) % 3;
   var SH = ['<circle cx="32" cy="32" r="31"', '<rect x="2" y="2" width="60" height="60" rx="16"', '<path d="M32 2l26 15v30L32 62 6 47V17z"', '<path d="M4 62V32C4 15 17 2 32 2s28 13 28 30v30z"'];
   function mark(dark) {
