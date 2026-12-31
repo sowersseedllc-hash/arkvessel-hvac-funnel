@@ -1,0 +1,271 @@
+<!-- ArkVessel HVAC funnel page-1. Paste into ONE Custom JS/HTML element in a full-width, zero-padding section. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>#ark{--ink:#232323;--black:#0A0A0C;--paper:#FFFFFF;--s1:#FAFAFA;--s2:#F0F0F0;--line:#D7D7D7;--muted:#777777;--slate:#555555;--cy:#00A8D6;--cy-deep:#017A9C;--cy-soft:#E6F7FC;--cy-light:#AEE0F6;--go:#078530;--go-h:#066a27;--err:#B7191C;--ease:cubic-bezier(.16,1,.3,1);--ease2:cubic-bezier(.22,.8,.2,1);--p:33px;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;position:relative;overflow-x:hidden;line-height:1.6;font-size:17px;font-weight:500}#ark *,#ark *::before,#ark *::after{box-sizing:border-box}#ark img{max-width:100%;display:block}#ark a{color:inherit}#ark p{margin:0 0 1.25em}#ark h1,#ark h2,#ark h3{margin:0;font-weight:800}#ark .wrap{width:min(1120px,100% - 40px);margin:0 auto;position:relative;z-index:2}#ark .narrow{width:min(760px,100% - 40px);margin:0 auto;position:relative;z-index:2}#ark .sec{position:relative;overflow:hidden;padding:clamp(88px,14vw,168px) 0;isolation:isolate}#ark .sec.tall{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}#ark .sec.s1{background:var(--s1)}#ark .sec.dark{background:var(--black);color:#fff}#ark .dotbg,#ark .dotglow{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:var(--p) var(--p);animation:ark-drift 46s linear infinite}#ark .dotbg{background-image:radial-gradient(circle at center,var(--line) 1.3px,transparent 1.8px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.0) 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,0) 100%)}#ark .dark .dotbg{background-image:radial-gradient(circle at center,#3a3a40 1px,transparent 1.4px);-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,0) 100%)}#ark .dotbg.up{-webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 100%)}#ark .dotglow{background-image:radial-gradient(circle at center,var(--cy) 1.5px,transparent 2px);opacity:0;transition:opacity 900ms var(--ease2);-webkit-mask-image:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),#000 0%,transparent 72%);mask-image:radial-gradient(240px circle at var(--mx,-400px) var(--my,-400px),#000 0%,transparent 72%)}#ark.fine [data-spot]:hover .dotglow,#ark [data-spot].tapglow .dotglow{opacity:.85}#ark .wash{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1200ms var(--ease2);background:radial-gradient(420px circle at var(--mx,-400px) var(--my,-400px),rgba(0,168,214,.10),transparent 70%)}#ark .dark .wash{background:radial-gradient(460px circle at var(--mx,-400px) var(--my,-400px),rgba(0,168,214,.16),transparent 70%)}#ark.fine [data-spot]:hover .wash,#ark [data-spot].tapglow .wash{opacity:1}@keyframes ark-drift{from{background-position:0 0}to{background-position:var(--p) var(--p)}}@media(max-width:640px){#ark #ark{--p:22px}}#ark .bird{position:absolute;z-index:1;pointer-events:none;width:var(--w,180px);height:auto;opacity:.055;transform:translate3d(0,var(--py,0),0);will-change:transform}#ark .bird img{width:100%;animation:ark-float 16s ease-in-out infinite alternate}#ark .bird.b2 img{animation-duration:22s;animation-delay:-6s}#ark .bird.b3 img{animation-duration:19s;animation-delay:-11s}#ark .dark .bird{opacity:.07}@keyframes ark-float{from{transform:translate3d(0,0,0) rotate(-3deg)}to{transform:translate3d(14px,-22px,0) rotate(3deg)}}#ark .top{position:absolute;top:0;left:0;right:0;z-index:5;padding:22px 0}#ark .top .wrap{display:flex;align-items:center;justify-content:space-between}#ark .top img{height:52px;width:auto}#ark .steps{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}#ark .steps i{display:block;width:26px;height:2px;background:var(--line)}#ark .steps i.on{background:var(--cy)}#ark .dark .steps{color:#9a9aa0}#ark .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 22px;display:block}#ark .h-xl{font-size:clamp(40px,8.6vw,108px);line-height:1.04;letter-spacing:-.035em}#ark .h-lg{font-size:clamp(32px,5.6vw,68px);line-height:1.08;letter-spacing:-.03em}#ark .h-md{font-size:clamp(26px,3.6vw,42px);line-height:1.15;letter-spacing:-.02em}#ark .cy{color:var(--cy)}#ark .lead{font-size:clamp(19px,2.3vw,26px);line-height:1.55;color:var(--slate);font-weight:500}#ark .dark .lead{color:#c9c9ce}#ark .body-l{font-size:clamp(17px,1.7vw,20px);line-height:1.7;color:var(--slate)}#ark .dark .body-l{color:#c9c9ce}#ark .center{text-align:center}#ark.js [data-reveal]{opacity:0;transform:translate3d(0,12px,0);transition:opacity 2s var(--ease) var(--d,0ms),transform 2s var(--ease) var(--d,0ms)}#ark.js [data-reveal].in{opacity:1;transform:none}#ark.js [data-words] .w{display:inline-block;opacity:0;transform:translate3d(0,14px,0);transition:opacity 2s var(--ease) calc(var(--i)*140ms + var(--d,0ms)),transform 2s var(--ease) calc(var(--i)*140ms + var(--d,0ms))}#ark.js [data-words].in .w{opacity:1;transform:none}#ark.js [data-line]{transform:scaleX(0);transform-origin:left;transition:transform 2.2s var(--ease) var(--d,0ms)}#ark.js [data-line].in{transform:none}#ark.rm [data-reveal],#ark.rm [data-words] .w,#ark.rm [data-line]{opacity:1!important;transform:none!important;transition:none!important}#ark.rm .dotbg,#ark.rm .dotglow,#ark.rm .bird img,#ark.rm .marq-t,#ark.rm .wave{animation:none!important}#ark .btn{--mgx:0px;--mgy:0px;position:relative;display:inline-flex;align-items:center;gap:12px;font:inherit;font-weight:600;font-size:16px;letter-spacing:.005em;color:#fff;background:var(--go);border:0;border-radius:10px;padding:18px 32px;text-decoration:none;cursor:pointer;overflow:hidden;transform:translate3d(var(--mgx),var(--mgy),0);transition:background 800ms var(--ease2),box-shadow 800ms var(--ease2);box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px -12px rgba(7,133,48,.5);-webkit-tap-highlight-color:transparent}#ark .btn:hover,#ark .btn:focus-visible{background:var(--go-h);box-shadow:0 1px 0 rgba(0,0,0,.06),0 18px 40px -14px rgba(7,133,48,.6)}#ark .btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}#ark .btn .arr{display:inline-block;transition:transform 800ms var(--ease2)}#ark .btn:hover .arr{transform:translateX(5px)}#ark .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1.4s var(--ease)}#ark .btn:hover::after{transform:translateX(120%)}#ark .ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none;animation:ark-rip 1.1s var(--ease) forwards}@keyframes ark-rip{to{transform:scale(26);opacity:0}}#ark .marq{position:relative;overflow:hidden;white-space:nowrap;display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;background:var(--paper)}#ark .dark.marq,#ark .marq.dark{background:var(--black);border-color:#26262b;color:#fff}#ark .marq-t{display:flex;flex:none;align-items:center;gap:44px;padding-right:44px;animation:ark-marq 70s linear infinite;font-size:clamp(24px,4.4vw,52px);font-weight:800;letter-spacing:-.025em}#ark .marq-t span.o{color:#a4a4a9}#ark .marq.dark .marq-t span.o{color:#6d6d74}#ark .marq-t img{height:clamp(26px,4vw,46px);width:auto;opacity:.9}@keyframes ark-marq{from{transform:translateX(0)}to{transform:translateX(-100%)}}#ark .waves{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;overflow:hidden}#ark .wave{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:ark-wv 38s linear infinite}#ark .wave.w2{animation-duration:58s;animation-direction:reverse;opacity:.6;bottom:-6%}@keyframes ark-wv{from{transform:translateX(0)}to{transform:translateX(-50%)}}#ark .founder{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:start}#ark .photo{--rx:0deg;--ry:0deg;position:relative;width:min(380px,78vw);aspect-ratio:1;border-radius:50%;margin:0 auto;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform 900ms var(--ease2)}#ark .photo img{width:100%;height:100%;object-fit:cover;object-position:46% 32%;border-radius:50%;position:relative;z-index:1}#ark .photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--line);z-index:0}#ark .photo::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cy);animation:ark-orbit 24s linear infinite;z-index:0}@keyframes ark-orbit{to{transform:rotate(360deg)}}#ark.rm .photo::after{animation:none}#ark .sig{display:block;font-weight:800;font-size:15px;margin-top:26px;text-align:center}#ark .sig small{display:block;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-top:4px}@media(max-width:820px){#ark .founder{grid-template-columns:1fr}}#ark .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#ark .card{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(24px,3vw,38px);transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform 900ms var(--ease2),border-color 800ms var(--ease2),box-shadow 900ms var(--ease2);overflow:hidden}#ark .card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--gx) var(--gy),rgba(0,168,214,.10),transparent 70%);opacity:0;transition:opacity 800ms var(--ease2);pointer-events:none}#ark .card.hot,#ark .card:active{border-color:var(--cy-light);box-shadow:0 24px 60px -30px rgba(10,10,12,.28)}#ark .card.hot::before,#ark .card:active::before{opacity:1}#ark .card .n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--cy);display:block;margin-bottom:14px}#ark .card h3{font-size:clamp(20px,2.2vw,25px);letter-spacing:-.02em;line-height:1.2;margin-bottom:12px}#ark .card p{margin:0;color:var(--slate);font-size:16.5px;line-height:1.65}#ark .grid .card:last-child:nth-child(odd){grid-column:1/-1}@media(max-width:760px){#ark .grid{grid-template-columns:1fr}}#ark .pull{font-size:clamp(30px,5.4vw,66px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:0}#ark .verse{margin:36px 0;padding:6px 0 6px 28px;border-left:2px solid var(--cy)}#ark .verse p{font-size:clamp(20px,2.4vw,27px);line-height:1.5;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}#ark .verse cite{font-style:normal;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cy-deep)}#ark .cta-row{margin-top:44px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}#ark .foot{padding:34px 0 46px;font-size:13px;color:var(--muted);text-align:center;position:relative;z-index:2}#ark .dark .foot{color:#8a8a90}#ark .hide-sm{display:inline}@media(max-width:560px){#ark .btn{width:100%;justify-content:center}#ark .top img{height:44px}#ark .hide-sm{display:none}}</style>
+<div id="ark">
+<!-- PAGE 1 : STEP 1 OF 3 -->
+<header class="top"><div class="wrap">
+  <img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/wordmark-dark.png" alt="ARK VESSEL AI" width="96" height="52">
+  <div class="steps" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
+</div></header>
+
+<section class="sec s1 tall" data-spot>
+  <div class="dotbg"></div><div class="dotglow"></div><div class="wash"></div>
+  <div class="bird" style="--w:260px;top:14%;right:6%" data-parallax="0.12"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt=""></div>
+  <div class="bird b2" style="--w:120px;top:58%;left:5%" data-parallax="-0.08"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt=""></div>
+  <div class="wrap center">
+    <h1 class="h-xl" data-words>Every few generations, the water rises.</h1>
+    <p class="h-lg cy" style="margin:28px 0 0;font-weight:800" data-words data-delay="1700">Today, it's search.</p>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="wave w2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0,90 q150,-50 300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 V200 H0Z" fill="#E6F7FC"/></svg>
+    <svg class="wave" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0,110 q150,-60 300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 V200 H0Z" fill="#AEE0F6" fill-opacity=".45"/><path d="M0,110 q150,-60 300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0 t300,0" fill="none" stroke="#00A8D6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>
+  </div>
+</section>
+
+<section class="sec" data-spot>
+  <div class="dotbg up"></div><div class="dotglow"></div><div class="wash"></div>
+  <div class="narrow">
+    <p class="lead" style="font-size:clamp(22px,3.2vw,38px);line-height:1.4;color:var(--ink);font-weight:600;letter-spacing:-.015em" data-words>The way customers find a contractor is changing for good. They don't scroll anymore. They ask, and AI answers. Businesses that aren't ready won't slowly fade. They'll go under.</p>
+  </div>
+</section>
+
+<div class="marq dark" data-marquee aria-label="Found, trusted and chosen">
+  <div class="marq-t">
+    <span>Found</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+    <span class="o">Trusted</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+    <span>Chosen</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+    <span class="o">Found</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+    <span>Trusted</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+    <span class="o">Chosen</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt="">
+  </div>
+</div>
+
+<section class="sec dark tall" data-spot>
+  <div class="dotbg"></div><div class="dotglow"></div><div class="wash"></div>
+  <div class="bird b3" style="--w:340px;bottom:6%;left:-40px" data-parallax="0.1"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt=""></div>
+  <div class="wrap center">
+    <img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/wordmark-light.png" alt="ARK VESSEL AI" width="220" height="120" style="width:clamp(150px,22vw,230px);height:auto;margin:0 auto 44px" data-reveal>
+    <h2 class="h-lg" data-words>ArkVessel AI is the vessel that carries you through.</h2>
+  </div>
+</section>
+
+<section class="sec" data-spot>
+  <div class="dotbg"></div><div class="dotglow"></div><div class="wash"></div>
+  <div class="bird" style="--w:200px;top:8%;right:-30px" data-parallax="0.14"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt=""></div>
+  <div class="wrap">
+    <div class="founder">
+      <div data-reveal>
+        <div class="photo" data-tilt><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/vu-nguyen-founder-bw.jpg" alt="Vu Nguyen, founder of ArkVessel AI" width="380" height="380"></div>
+        <span class="sig">Vu Nguyen<small>Founder, ArkVessel AI</small></span>
+      </div>
+      <div>
+        <p class="lead" style="color:var(--ink);font-weight:600" data-reveal>I'm Vu Nguyen, founder. For 12 years I've worked behind the scenes for business growth, including under consultants trusted by major enterprise companies. I've seen how the biggest players stay above water: every call answered, every lead followed up, every customer remembered.</p>
+        <p class="body-l" data-reveal style="--d:300ms">And it starts with design. I build websites that stop the scroll and win the call. They're beautiful at first glance, effortless to use, and engineered to turn a visitor into a booked job. Not a digital business card, but your hardest-working employee, on the clock 24/7.</p>
+        <p class="body-l" data-reveal style="--d:600ms;color:var(--ink);font-weight:600">Now I build that same enterprise-level system for the owner who runs the truck.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" data-marquee aria-label="Every call answered, every lead followed up, every customer remembered">
+  <div class="marq-t">
+    <span>Every call answered</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt="">
+    <span class="o">Every lead followed up</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt="">
+    <span>Every customer remembered</span><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-ink.png" alt="">
+  </div>
+</div>
+
+<section class="sec dark tall" data-spot>
+  <div class="dotbg"></div><div class="dotglow"></div><div class="wash"></div>
+  <div class="bird" style="--w:220px;top:10%;right:8%" data-parallax="0.12"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt=""></div>
+  <div class="bird b2" style="--w:110px;bottom:20%;left:8%" data-parallax="-0.1"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt=""></div>
+  <div class="wrap center">
+    <h2 class="h-lg" data-words>Safe passage into the era of visibility.</h2>
+    <p class="lead" style="margin:28px auto 0;max-width:720px" data-reveal>You'll land safe on the other side, found, trusted and chosen.</p>
+    <div style="width:64px;height:2px;background:var(--cy);margin:48px auto" data-line></div>
+    <p class="body-l" style="max-width:640px;margin:0 auto" data-reveal>Thank you for letting me serve you. The water's rising. Let's get you on board.</p>
+    <div class="cta-row" style="justify-content:center" data-reveal>
+      <a class="btn" data-magnetic data-tap data-next href="page-2.html">Get on board <span class="arr">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="foot" style="position:absolute;bottom:0;left:0;right:0">arkvesselai.com</div>
+</section>
+
+</div>
+<script>/* Set to this funnel step's NEXT step path in GHL */window.ARK_FUNNEL=window.ARK_FUNNEL||{next:'/hvac-step-2'};</script>
+<script>/* Luxury-slow motion engine. No dependencies. Scoped to #ark root. */
+(function () {
+  var root = document.getElementById('ark');
+  if (!root || root.__motion) return;
+  root.__motion = true;
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (rm) root.classList.add('rm');
+  root.classList.add('js');
+  if (fine) root.classList.add('fine');
+
+  /* ---- split words ---- */
+  function splitWords(el) {
+    var label = el.textContent.replace(/\s+/g, ' ').trim();
+    el.setAttribute('aria-label', label);
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var parts = c.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true');
+            s.style.setProperty('--i', n++); s.textContent = p; frag.appendChild(s);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1) walk(c);
+      });
+    })(el);
+  }
+  Array.prototype.forEach.call(root.querySelectorAll('[data-words]'), splitWords);
+  Array.prototype.forEach.call(root.querySelectorAll('[data-delay]'), function (el) { el.style.setProperty('--d', el.getAttribute('data-delay') + 'ms'); });
+
+  /* ---- stagger index ---- */
+  Array.prototype.forEach.call(root.querySelectorAll('[data-stagger]'), function (p) {
+    Array.prototype.forEach.call(p.children, function (c, i) { c.style.setProperty('--d', Math.min(i, 8) * 300 + 'ms'); });
+  });
+
+  /* ---- reveal on scroll ---- */
+  var targets = root.querySelectorAll('[data-reveal],[data-words],[data-line]');
+  if (rm || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(targets, function (t) { t.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    Array.prototype.forEach.call(targets, function (t) { io.observe(t); });
+  }
+
+  /* ---- marquee: duplicate track ---- */
+  Array.prototype.forEach.call(root.querySelectorAll('[data-marquee]'), function (m) {
+    var t = m.firstElementChild; if (!t) return;
+    var c = t.cloneNode(true); c.setAttribute('aria-hidden', 'true'); m.appendChild(c);
+  });
+
+  /* ---- counters ---- */
+  Array.prototype.forEach.call(root.querySelectorAll('[data-count]'), function (el) { el.__count = true; });
+
+  if (rm) return;
+
+  /* ---- pointer state ---- */
+  var px = -999, py = -999, active = false, spots = [], mags = [], tilts = [], pars = [];
+  function collect() {
+    spots = Array.prototype.slice.call(root.querySelectorAll('[data-spot]'));
+    mags = Array.prototype.slice.call(root.querySelectorAll('[data-magnetic]'));
+    tilts = Array.prototype.slice.call(root.querySelectorAll('[data-tilt]'));
+    pars = Array.prototype.slice.call(root.querySelectorAll('[data-parallax]'));
+    spots.forEach(function (s) { if (!s.__s) s.__s = { x: -999, y: -999, tx: -999, ty: -999 }; });
+    mags.forEach(function (m) { if (!m.__m) m.__m = { x: 0, y: 0, tx: 0, ty: 0 }; });
+    tilts.forEach(function (m) { if (!m.__t) m.__t = { x: 0, y: 0, tx: 0, ty: 0 }; });
+  }
+  collect();
+  root.__recollect = collect;
+
+  function onMove(e) {
+    px = e.clientX; py = e.clientY; active = true;
+    spots.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      s.__s.tx = px - r.left; s.__s.ty = py - r.top;
+      if (s.__s.x < -900) { s.__s.x = s.__s.tx; s.__s.y = s.__s.ty; }
+    });
+    mags.forEach(function (m) {
+      var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = px - cx, dy = py - cy, d = Math.sqrt(dx * dx + dy * dy), rad = Math.max(r.width, r.height) * 0.9 + 30;
+      if (d < rad) { m.__m.tx = dx * 0.22; m.__m.ty = dy * 0.28; } else { m.__m.tx = 0; m.__m.ty = 0; }
+    });
+    tilts.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      if (px > r.left && px < r.right && py > r.top && py < r.bottom) {
+        t.__t.tx = ((px - r.left) / r.width - 0.5) * 2; t.__t.ty = ((py - r.top) / r.height - 0.5) * 2;
+        t.classList.add('hot');
+      } else { t.__t.tx = 0; t.__t.ty = 0; t.classList.remove('hot'); }
+    });
+  }
+  if (fine) {
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') onMove(e); }, { passive: true });
+    document.addEventListener('mouseleave', function () {
+      mags.forEach(function (m) { m.__m.tx = 0; m.__m.ty = 0; });
+      tilts.forEach(function (t) { t.__t.tx = 0; t.__t.ty = 0; });
+    });
+  }
+
+  /* ---- touch / tap feedback (glow jumps to tap point + ripple) ---- */
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse') return;
+    spots.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (e.clientY > r.top && e.clientY < r.bottom) { s.__s.tx = e.clientX - r.left; s.__s.ty = e.clientY - r.top; if (s.__s.x < -900) { s.__s.x = s.__s.tx; s.__s.y = s.__s.ty; } s.classList.add('tapglow'); clearTimeout(s.__tt); s.__tt = setTimeout(function () { s.classList.remove('tapglow'); }, 1400); }
+    });
+    var el = e.target.closest && e.target.closest('[data-tap]');
+    if (el) {
+      var r = el.getBoundingClientRect(), d = document.createElement('span');
+      d.className = 'ripple'; d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+      el.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1100);
+    }
+  }, { passive: true });
+
+  /* ---- scroll: parallax ---- */
+  var sy = 0, ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }
+  function parallax() {
+    ticking = false;
+    var vh = window.innerHeight;
+    pars.forEach(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var k = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+      var off = (r.top + r.height / 2 - vh / 2) * k * -1;
+      el.style.setProperty('--py', off.toFixed(1) + 'px');
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  parallax();
+
+  /* ---- animation loop (only while something is moving) ---- */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  var last = 0;
+  function frame(ts) {
+    var dt = Math.min(48, ts - last || 16); last = ts;
+    var k = 1 - Math.pow(0.0025, dt / 1000 * 0.9); /* slow, heavy follow */
+    spots.forEach(function (s) {
+      var o = s.__s; if (o.tx < -900) return;
+      o.x = lerp(o.x, o.tx, k); o.y = lerp(o.y, o.ty, k);
+      s.style.setProperty('--mx', o.x.toFixed(1) + 'px'); s.style.setProperty('--my', o.y.toFixed(1) + 'px');
+    });
+    mags.forEach(function (m) {
+      var o = m.__m; o.x = lerp(o.x, o.tx, k * 0.8); o.y = lerp(o.y, o.ty, k * 0.8);
+      m.style.setProperty('--mgx', o.x.toFixed(2) + 'px'); m.style.setProperty('--mgy', o.y.toFixed(2) + 'px');
+    });
+    tilts.forEach(function (t) {
+      var o = t.__t; o.x = lerp(o.x, o.tx, k * 0.7); o.y = lerp(o.y, o.ty, k * 0.7);
+      t.style.setProperty('--rx', (-o.y * 3.5).toFixed(2) + 'deg'); t.style.setProperty('--ry', (o.x * 4.5).toFixed(2) + 'deg');
+      t.style.setProperty('--gx', ((o.x + 1) * 50).toFixed(1) + '%'); t.style.setProperty('--gy', ((o.y + 1) * 50).toFixed(1) + '%');
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function () { last = 0; });
+})();
+
+;
+/* Funnel link pass-through for pages 1-2. In GHL set before this script:
+   window.ARK_FUNNEL = { next: '/hvac-step-2' }  (path of the next funnel step) */
+(function () {
+  var root = document.getElementById('ark'); if (!root) return;
+  var cfg = window.ARK_FUNNEL || {};
+  var q = window.location.search || '';
+  Array.prototype.forEach.call(root.querySelectorAll('a[data-next]'), function (a) {
+    var base = cfg.next || a.getAttribute('href');
+    a.setAttribute('href', base + (base.indexOf('?') > -1 ? '&' + q.replace(/^\?/, '') : q));
+  });
+})();
+</script>
