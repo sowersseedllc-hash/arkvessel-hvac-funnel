@@ -53,7 +53,7 @@
   });
   function fmtPhone(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1); return d.length === 10 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : (s || ''); }
   function telOf(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
-  var company = P.company || P.business || P.name || CONFIG.company || 'Your Company Heating & Air';
+  var company = window.__arkNormName(P.company || P.business || P.name || CONFIG.company || 'Your Company Heating & Air');
   var town = P.town || P.city || CONFIG.town || '', state = /^[a-z]{2}$/i.test(P.state || CONFIG.state || '') ? (P.state || CONFIG.state).toUpperCase() : '';
   var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
   var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);

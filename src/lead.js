@@ -26,7 +26,7 @@
     try { v = decodeURIComponent(v); } catch (e) { v = v.replace(/%26/gi, '&').replace(/%27/g, "'").replace(/%20/g, ' '); }
     P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, (k === 'company' || k === 'business' || k === 'name') ? 120 : 80);
   });
-  var company = P.company || P.business || P.name || '', co = company || 'your company';
+  var company = window.__arkNormName(P.company || P.business || P.name || ''), co = company || 'your company';
   var town = P.town || P.city || '';
   var callNum = P.call || CONFIG.callNumber, d = callNum.replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
   $('#callBtn').setAttribute('href', 'tel:+' + d);
