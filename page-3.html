@@ -339,7 +339,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
   /* ===== after a lead is submitted, send the owner to page 4 (the lead-experience page). Lead details travel in the URL hash (never sent to a server). ===== */
   function leadUrl(name, issue, v) {
     var pp = (v && v.addressParts) || {}, a = pp.street || ((v && v.address) || '').slice(0, 60);
-    var info = { n: name || '', i: issue || '', a: a, c: pp.city || '', z: pp.zip || '' }, h = '';
+    var info = { n: name || '', p: (v && v.phone) || '', i: issue || '', a: a, c: pp.city || '', z: pp.zip || '' }, h = '';
     try { h = '#l=' + encodeURIComponent(JSON.stringify(info)); } catch (e) {}
     return (window.ARK_HVAC_LEAD_URL || CONFIG.leadUrl || 'page-4.html') + (location.search || '') + h;
   }

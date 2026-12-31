@@ -11,7 +11,10 @@
   /* ===== EDIT ME ===== */
   var CONFIG = {
     callNumber: '(949) 345-0342', /* Vu's number: must match page 3's callNumber. A link can override with &call= */
-    bookUrl: 'https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM'
+    bookUrl: 'https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM',
+    /* HOOK: "Have the AI call me". Point this at a GHL Workflow Inbound Webhook whose workflow ends in a Voice AI outbound call action (see ghl/EXTENSION-PROMPT-AICALL.md).
+       Or define window.ARK_LEAD_ONCALL = function (payload) {...} before this script, or listen for the 'ark-aicall-request' event on window. Blank = demo mode, no call is placed. */
+    aiCallWebhookUrl: ''
   };
 
   /* ===== params (same parser as page 3) ===== */
@@ -27,7 +30,7 @@
   var town = P.town || P.city || '';
   var callNum = P.call || CONFIG.callNumber, d = callNum.replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
   $('#callBtn').setAttribute('href', 'tel:+' + d);
-  $('#bookBtn').setAttribute('href', CONFIG.bookUrl);
+  $('#bookBtn').setAttribute('href', CONFIG.bookUrl); $('#aiCall').setAttribute('href', 'tel:+' + d);
   $('#coName').textContent = company || 'your business'; $('#coName2').textContent = company || 'your business';
 
   /* ===== the lead the owner just entered (hash, never sent to a server) ===== */
@@ -35,6 +38,7 @@
   try { var m = /(?:^|[#&])l=([^&]*)/.exec(location.hash || ''); if (m) L = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { L = {}; }
   function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 80); }
   var real = !!clean(L.n);
+  function fmtP(s) { var x = String(s || '').replace(/\D/g, ''); if (x.length === 11 && x.charAt(0) === '1') x = x.slice(1); return x.length === 10 ? '(' + x.slice(0, 3) + ') ' + x.slice(3, 6) + '-' + x.slice(6) : ''; }
   var fullName = clean(L.n) || 'Sarah M.', first = fullName.split(/\s+/)[0];
   var issueRaw = clean(L.i, 60).replace(/^Other:\s*/i, '') || 'Not cooling';
   var addr = [clean(L.a, 60), [clean(L.c, 30), clean(L.z, 10)].filter(Boolean).join(' ')].filter(Boolean).join(', ') || (town ? town + (P.state ? ', ' + P.state.toUpperCase().slice(0, 2) : '') : 'your service area');
@@ -206,6 +210,35 @@
     free = true; setQuick([]); enable(true, 'Keep chatting, or scroll down');
   }
 
+
+  /* ===== "Have the AI call me" ===== */
+  var aiF = $('#aiForm'), aiP = $('#aiPhone'), aiOk = $('#aiOk'), aiDone = $('#aiDone'), aiSent = false;
+  aiP.value = fmtP(L.p) || fmtP(P.phone);
+  var AICONSENT = 'I agree that ArkVessel AI may place one automated call to this number, using an AI voice, to demonstrate the receptionist. Consent is not required to buy anything. Tell the AI to stop and it will.';
+  function aiErr(k, m) { $('.er[data-for=' + k + ']', aiF).textContent = m || ''; }
+  aiP.addEventListener('input', function () { aiErr('phone', ''); });
+  aiOk.addEventListener('change', function () { aiErr('ok', ''); });
+  aiF.addEventListener('submit', function (e) {
+    e.preventDefault(); if (aiSent) return;
+    var dg = aiP.value.replace(/\D/g, ''); if (dg.length === 11 && dg.charAt(0) === '1') dg = dg.slice(1);
+    var bad = false; aiErr('phone', ''); aiErr('ok', '');
+    if (dg.length !== 10) { aiErr('phone', 'Enter your 10-digit mobile number'); bad = true; }
+    if (!aiOk.checked) { aiErr('ok', 'Please tick the box so the AI may call you'); bad = true; }
+    if (bad) { (dg.length !== 10 ? aiP : aiOk).focus(); return; }
+    var payload = { source: 'Page 4: Have the AI call me', requestType: 'AI receptionist test call', company: company, town: town, name: real ? fullName : '', phone: dg, phoneE164: '+1' + dg,
+      aiCallConsent: true, aiCallConsentText: AICONSENT, aiCallConsentAt: new Date().toISOString(), tags: ['AI Call Request', 'Voice AI consent'], page: location.href.split('#')[0], submittedAt: new Date().toISOString() };
+    var live = !!(window.ARK_LEAD_ONCALL || CONFIG.aiCallWebhookUrl);
+    try {
+      window.dispatchEvent(new CustomEvent('ark-aicall-request', { detail: payload }));
+      if (typeof window.ARK_LEAD_ONCALL === 'function') window.ARK_LEAD_ONCALL(payload);
+      if (CONFIG.aiCallWebhookUrl) fetch(CONFIG.aiCallWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(function () {});
+    } catch (er) {}
+    aiSent = true; aiF.hidden = true; aiDone.hidden = false; aiDone.textContent = '';
+    var b = document.createElement('b'), p1 = document.createElement('span');
+    if (live) { b.textContent = 'Request received.'; p1.textContent = 'The AI should call ' + fmtP(dg) + ' shortly. Pick up and pretend you are a homeowner with a broken AC.'; }
+    else { b.textContent = 'Demo preview: no call was placed.'; p1.textContent = 'This button is not connected yet, so nothing was sent to ' + fmtP(dg) + '. Use “Call the AI now” above to hear it today.'; }
+    aiDone.appendChild(b); aiDone.appendChild(p1);
+  });
   function begin() { if (started) return; started = true; story().catch(function (e) { if (window.console) console.warn(e); }); }
   var pc = $('#phone');
   if ('IntersectionObserver' in window) { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); begin(); } }, { threshold: .55 }); io2.observe(pc); }

@@ -27,3 +27,4 @@ Motion: scroll reveals ~2s with 12px travel, 300ms staggers, 800ms hovers, curso
 - Page 3 config: `leadUrl` (blank = `page-4.html`; in GHL `'/hvac-step-4'`) or `window.ARK_HVAC_LEAD_URL`. `window.ARK_HVAC_NOREDIRECT = true` disables the redirect (testing).
 - Page 4 config (top of `lead.js`): `callNumber` (must match page 3) and `bookUrl`. The conversation is scripted front-end only; no SMS is sent.
 - GHL paste prompt: `ghl/EXTENSION-PROMPT-PAGE4.md`.
+- Page 4 also has a 'Test the AI receptionist' section: a Call the AI now button (Vu's number) and a 'Have the AI call me' form (consent required). Hook: `aiCallWebhookUrl` in `lead.js` (or `window.ARK_LEAD_ONCALL` / the `ark-aicall-request` event). Build the workflow draft with `ghl/EXTENSION-PROMPT-AICALL.md`.

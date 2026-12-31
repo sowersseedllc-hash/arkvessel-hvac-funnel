@@ -54,6 +54,38 @@
   </div>
 </section>
 
+<section class="sec test" id="test">
+  <div class="dotbg"></div>
+  <div class="wrap">
+    <div class="intro rv">
+      <span class="eyebrow">Try it yourself</span>
+      <h2>Test the AI receptionist.</h2>
+      <p class="lead">Everything above shows the texting side. The same system can also answer the phone. You will be talking to an AI, and it says so. It will ask whether you are calling about the complimentary website build or want to test it as a real HVAC call. Pick the test, and it plays the receptionist for a homeowner call. At the end it can book a call with Vu.</p>
+    </div>
+    <div class="tgrid">
+      <div class="tc rv">
+        <span class="n">Option 1</span>
+        <h3>Call it now</h3>
+        <p>Call and pretend you’re a homeowner with a broken AC. Hear how every call gets answered.</p>
+        <a class="btn" id="aiCall" href="tel:+19493450342" data-call>Call the AI now <span class="arr">&rarr;</span></a>
+      </div>
+      <div class="tc rv">
+        <span class="n">Option 2</span>
+        <h3>Have the AI call me</h3>
+        <p>Rather not dial? Enter your mobile number and the AI will call you.</p>
+        <form id="aiForm" novalidate autocomplete="on">
+          <label class="fl" for="aiPhone">Your mobile number</label>
+          <input id="aiPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" maxlength="20">
+          <span class="er" data-for="phone" role="alert"></span>
+          <label class="ck2"><input type="checkbox" id="aiOk"><span>I agree that ArkVessel AI may place one automated call to this number, using an AI voice, to demonstrate the receptionist. Consent is not required to buy anything. Tell the AI to stop and it will.</span></label>
+          <span class="er" data-for="ok" role="alert"></span>
+          <button class="btn" type="submit">Have the AI call me <span class="arr">&rarr;</span></button>
+        </form>
+        <div class="aok" id="aiDone" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="sec dark" id="talk">
   <div class="dotbg"></div>
   <div class="wrap">
