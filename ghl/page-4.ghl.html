@@ -1,0 +1,291 @@
+<!-- ArkVessel HVAC funnel page-4. Paste into ONE Custom JS/HTML element in a full-width, zero-padding section. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>#ark{--ink:#232323;--black:#0A0A0C;--paper:#FFFFFF;--s1:#FAFAFA;--s2:#F0F0F0;--line:#D7D7D7;--muted:#777777;--slate:#555555;--cy:#00A8D6;--cy-deep:#017A9C;--cy-soft:#E6F7FC;--cy-light:#AEE0F6;--go:#078530;--go-h:#066a27;--ease:cubic-bezier(.16,.8,.2,1);--ease2:cubic-bezier(.22,.8,.2,1);--p:33px;--rv:2000ms;
+font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;position:relative;overflow-x:hidden;line-height:1.6;font-size:17px;font-weight:500}#ark *,#ark *::before,#ark *::after{box-sizing:border-box}#ark img{max-width:100%;display:block}#ark a{color:inherit}#ark p{margin:0 0 1.25em}#ark h1,#ark h2,#ark h3{margin:0;font-weight:800}#ark button{font:inherit}#ark .wrap{width:min(1160px,100% - 40px);margin:0 auto;position:relative;z-index:2}#ark .sec{position:relative;overflow:hidden;isolation:isolate}#ark .hero{padding:clamp(104px,12vw,140px) 0 clamp(64px,9vw,120px);background:var(--s1)}#ark .sec.dark{background:var(--black);color:#fff;padding:clamp(80px,12vw,150px) 0}#ark .dotbg{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:var(--p) var(--p);background-image:radial-gradient(circle at center,var(--line) 1.3px,transparent 1.8px);animation:ark-drift 46s linear infinite;-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.15) 100%);mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.15) 100%)}#ark .dark .dotbg{background-image:radial-gradient(circle at center,#3a3a40 1px,transparent 1.4px);-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.2));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.2))}@keyframes ark-drift{from{background-position:0 0}to{background-position:var(--p) var(--p)}}@media(max-width:640px){#ark #ark{--p:22px}}#ark .top{position:absolute;top:0;left:0;right:0;z-index:5;padding:20px 0}#ark .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}#ark .top img{height:52px;width:auto}#ark .skip{font-size:14px;font-weight:600;color:var(--slate);text-decoration:none;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent;transition:color 800ms var(--ease2),border-color 800ms var(--ease2)}#ark .skip:hover,#ark .skip:focus-visible{color:var(--cy-deep);border-color:var(--cy)}@media(max-width:560px){#ark .top img{height:44px}}#ark .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin:0 0 22px;display:block}#ark .lead{font-size:clamp(18px,2vw,23px);line-height:1.55;color:var(--slate);font-weight:500}#ark .dark .lead{color:#C9CBD1}#ark h1{font-size:clamp(32px,5vw,58px);line-height:1.08;letter-spacing:-.03em;margin:0 0 24px}#ark h2{font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.028em;margin:0 0 22px}#ark .intro{max-width:820px;margin-bottom:clamp(36px,5vw,64px)}#ark #coName,#ark #coName2{color:var(--cy-deep)}#ark .dark #coName2{color:var(--cy)}#ark.js .rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity var(--rv) var(--ease),transform var(--rv) var(--ease);transition-delay:var(--d,0ms)}#ark.js .rv.in{opacity:1;transform:none}#ark.rm .rv{opacity:1;transform:none;transition:none}#ark .stage{display:grid;grid-template-columns:minmax(300px,372px) 1fr;gap:clamp(36px,6vw,88px);align-items:start}#ark .phone-col{position:sticky;top:20px;display:flex;flex-direction:column;align-items:center}#ark .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:1020px){#ark .stage{grid-template-columns:1fr}#ark .phone-col{position:static}#ark .cards{grid-template-columns:1fr 1fr}}@media(max-width:700px){#ark .cards{grid-template-columns:1fr;gap:14px}}#ark .phone{position:relative;width:min(100%,360px);height:clamp(560px,86svh,700px);filter:drop-shadow(0 40px 60px rgba(10,10,12,.28))}#ark .bezel{position:absolute;inset:0;border-radius:56px;background:linear-gradient(145deg,#4a4b50,#1c1d20 40%,#2c2d31);padding:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}#ark .bezel::before{content:"";position:absolute;inset:3px;border-radius:53px;background:#000}#ark .screen{position:absolute;inset:11px;border-radius:46px;overflow:hidden;background:#fff;isolation:isolate}#ark .btn-l,#ark .btn-r{position:absolute;width:4px;background:#2b2c30;border-radius:2px}#ark .btn-l{left:-3px}#ark .btn-r{right:-3px;top:150px;height:84px}#ark .b1{top:104px;height:26px}#ark .b2{top:158px;height:50px}#ark .b3{top:218px;height:50px}#ark .island{position:absolute;top:9px;left:50%;width:104px;height:30px;margin-left:-52px;border-radius:18px;background:#000;z-index:12}#ark .sbar{position:absolute;top:0;left:0;right:0;height:50px;padding:14px 30px 0 34px;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;color:#fff;z-index:11;pointer-events:none;transition:color 1200ms var(--ease2)}#ark .sbar b{font-weight:600;font-size:15px}#ark .sig{display:inline-flex;align-items:center;gap:2px}#ark .sig i{display:block;width:3px;border-radius:1px;background:currentColor}#ark .sig i:nth-child(1){height:4px}#ark .sig i:nth-child(2){height:6px}#ark .sig i:nth-child(3){height:8px}#ark .sig i:nth-child(4){height:10px}#ark .sig svg{margin-left:6px}#ark .screen.opened .sbar{color:var(--ink)}#ark .hbar{position:absolute;left:50%;bottom:7px;width:120px;height:4px;margin-left:-60px;border-radius:2px;background:#fff;z-index:12;transition:background 1200ms var(--ease2)}#ark .screen.opened .hbar{background:#111}#ark .lock{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0%,#0f6f8c 0%,#0b2a3a 48%,#0A0A0C 100%);color:#fff;text-align:center;padding-top:96px;transition:opacity 1400ms var(--ease2),transform 1600ms var(--ease);z-index:5}#ark .lock::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at center,rgba(255,255,255,.14) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000,transparent 80%);mask-image:linear-gradient(to bottom,#000,transparent 80%)}#ark .screen.opened .lock{opacity:0;transform:scale(1.06);pointer-events:none}#ark .lk-date{font-size:17px;font-weight:600;opacity:.85;position:relative}#ark .lk-time{font-size:84px;font-weight:700;letter-spacing:-.04em;line-height:1.05;position:relative}#ark .lk-hint{position:absolute;left:0;right:0;bottom:44px;font-size:13px;opacity:.7;transition:opacity 1200ms var(--ease2)}#ark .notif{position:absolute;left:12px;right:12px;top:262px;display:flex;gap:11px;text-align:left;background:rgba(245,247,250,.94);color:var(--ink);border-radius:22px;padding:12px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transform:translate3d(0,-26px,0) scale(.97);opacity:0;transition:transform 1900ms var(--ease),opacity 1500ms var(--ease);cursor:pointer;outline:none}#ark .notif.show{transform:none;opacity:1}#ark .notif:focus-visible{box-shadow:0 0 0 3px var(--cy),0 18px 40px -16px rgba(0,0,0,.6)}#ark .n-ic{flex:0 0 38px;width:38px;height:38px;border-radius:9px;background:#0A0A0C;display:flex;align-items:center;justify-content:center;padding:6px}#ark .n-ic img{width:100%;height:auto}#ark .n-tx{min-width:0;flex:1}#ark .n-hd{display:flex;justify-content:space-between;gap:8px;font-size:13px}#ark .n-hd b{font-weight:700}#ark .n-hd span{color:var(--muted);font-weight:500}#ark .n-tx p{margin:2px 0 0;font-size:14.5px;line-height:1.35;font-weight:500;color:#2a2a2a}#ark .msgs{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity 1400ms var(--ease2);z-index:3;padding-top:50px}#ark .screen.opened .msgs{opacity:1;pointer-events:auto}#ark .m-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:6px 14px 10px;border-bottom:1px solid #E6E6E8;background:rgba(250,250,251,.96)}#ark .m-back{background:none;border:0;color:var(--cy-deep);width:44px;height:44px;margin:-6px 0 -6px -10px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:12px}#ark .m-av{width:38px;height:38px;border-radius:50%;background:#C9CED6;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}#ark .m-nm{display:flex;flex-direction:column;line-height:1.2;min-width:0}#ark .m-nm b{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ark .m-nm span{font-size:12px;color:var(--muted);font-weight:500}#ark .thread{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 10px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}#ark.rm .thread{scroll-behavior:auto}#ark .thread::-webkit-scrollbar{width:0}#ark .b{max-width:80%;padding:9px 13px;border-radius:19px;font-size:15px;line-height:1.38;font-weight:500;opacity:0;transform:translate3d(0,10px,0);transition:opacity 1500ms var(--ease),transform 1600ms var(--ease);word-wrap:break-word;overflow-wrap:anywhere}#ark .b.on{opacity:1;transform:none}#ark.rm .b{transition:none;opacity:1;transform:none}#ark .b.cu{align-self:flex-start;background:#E9E9EB;color:#111;border-bottom-left-radius:6px}#ark .b.out{align-self:flex-end;background:var(--cy);color:#fff;border-bottom-right-radius:6px}#ark .b.out.me{background:#232323}#ark .tag{align-self:flex-end;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cy-deep);margin:4px 6px -3px;opacity:0;transition:opacity 1500ms var(--ease)}#ark .tag.on{opacity:1}#ark .tag.l{align-self:flex-start}#ark .mark{align-self:center;text-align:center;font-size:12px;font-weight:600;color:#8a8a90;margin:10px 0 2px;opacity:0;transition:opacity 1600ms var(--ease)}#ark .mark.on{opacity:1}#ark .mark.miss{color:#B7191C}#ark .ev{align-self:stretch;margin:6px 4px;padding:12px 14px;border:1px solid var(--cy-light);background:var(--cy-soft);border-radius:16px;font-size:14px;line-height:1.45;opacity:0;transform:translate3d(0,10px,0);transition:opacity 1600ms var(--ease),transform 1700ms var(--ease)}#ark .ev.on{opacity:1;transform:none}#ark .ev b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cy-deep);margin-bottom:4px}#ark .ev .big{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;margin-top:2px}#ark .ev.ok{background:#fff;border-color:var(--cy)}#ark .typing{align-self:flex-start;background:#E9E9EB;border-radius:19px;border-bottom-left-radius:6px;padding:12px 15px;display:flex;gap:4px;opacity:0;transition:opacity 900ms var(--ease)}#ark .typing.on{opacity:1}#ark .typing i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:ark-blink 1.6s ease-in-out infinite}#ark .typing i:nth-child(2){animation-delay:.25s}#ark .typing i:nth-child(3){animation-delay:.5s}@keyframes ark-blink{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-2px)}}#ark .quick{flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}#ark .quick::-webkit-scrollbar{display:none}#ark .quick:empty{display:none}#ark .quick button{flex:0 0 auto;min-height:44px;border:1px solid var(--cy-light);background:#fff;color:var(--cy-deep);border-radius:22px;padding:0 16px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 800ms var(--ease2),border-color 800ms var(--ease2)}#ark .quick button:hover,#ark .quick button:focus-visible{background:var(--cy-soft);border-color:var(--cy)}#ark .comp{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 12px 24px;background:#fff}#ark .comp input{flex:1;min-width:0;height:44px;border:1px solid #D1D1D6;border-radius:22px;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:#fff;outline:none;transition:border-color 800ms var(--ease2)}#ark .comp input:focus{border-color:var(--cy)}#ark .comp input:disabled{background:#F6F6F7}#ark .comp button{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:0;background:var(--cy);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity 800ms var(--ease2)}#ark .comp button:disabled{opacity:.3;cursor:default}#ark .demo-note{margin:18px 0 0;font-size:13.5px;color:var(--muted);text-align:center;max-width:330px}#ark .prog{margin-top:10px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cy-deep)}#ark .pdots{display:flex;gap:6px}#ark .pdots i{width:9px;height:9px;border-radius:50%;background:var(--line);transition:background 1200ms var(--ease2),transform 1200ms var(--ease2)}#ark .pdots i.on{background:var(--cy);transform:scale(1.25)}#ark .pc{--d:0ms;position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,2.6vw,32px);overflow:hidden;transition:opacity var(--rv) var(--ease),transform var(--rv) var(--ease),border-color 1400ms var(--ease2),box-shadow 1600ms var(--ease2),background 1600ms var(--ease2)}#ark .pc::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at 20% 0%,rgba(0,168,214,.14),transparent 70%);opacity:0;transition:opacity 1600ms var(--ease2);pointer-events:none}#ark .pc .n{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);display:block;margin-bottom:12px;transition:color 1400ms var(--ease2)}#ark .pc h3{font-size:clamp(19px,2vw,23px);letter-spacing:-.02em;line-height:1.22;margin-bottom:10px;padding-right:34px}#ark .pc p{margin:0;color:var(--slate);font-size:16px;line-height:1.62}#ark .pc .ck{position:absolute;top:22px;right:22px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);transition:background 1400ms var(--ease2),border-color 1400ms var(--ease2),transform 1600ms var(--ease)}#ark .pc .ck::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(45deg) scale(0);transition:transform 1400ms var(--ease)}#ark .pc.lit{border-color:var(--cy);background:linear-gradient(180deg,#fff,var(--cy-soft));box-shadow:0 26px 60px -30px rgba(0,168,214,.55)}#ark .pc.lit::before{opacity:1}#ark .pc.lit .n{color:var(--cy-deep)}#ark .pc.lit .ck{background:var(--cy);border-color:var(--cy);transform:scale(1.08)}#ark .pc.lit .ck::after{transform:rotate(45deg) scale(1)}#ark.js .pc.rv.in:hover{border-color:var(--cy-light)}#ark .close{max-width:760px}#ark .vu{width:84px;height:84px;border-radius:50%;object-fit:cover;filter:grayscale(1);margin-bottom:26px;border:2px solid #2d2d33}#ark .cta-row{margin-top:38px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}#ark .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-weight:600;font-size:17px;letter-spacing:.005em;color:#fff;background:var(--go);border:0;border-radius:10px;padding:18px 34px;min-height:56px;text-decoration:none;cursor:pointer;overflow:hidden;transition:background 800ms var(--ease2),box-shadow 900ms var(--ease2)}#ark .btn:hover,#ark .btn:focus-visible{background:var(--go-h);box-shadow:0 18px 40px -14px rgba(7,133,48,.6)}#ark .btn:focus-visible{outline:2px solid var(--cy);outline-offset:3px}#ark .btn .arr{display:inline-block;transition:transform 800ms var(--ease2)}#ark .btn:hover .arr{transform:translateX(5px)}#ark .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1.4s var(--ease)}#ark .btn:hover::after{transform:translateX(120%)}#ark .fine-p{margin:30px 0 0;font-size:14px;color:#8d8f98}@media(max-width:560px){#ark .btn{width:100%}#ark .cta-row{flex-direction:column;align-items:stretch}#ark .phone{width:100%;height:clamp(540px,80svh,680px)}#ark .bezel{border-radius:48px}#ark .bezel::before{border-radius:45px}#ark .screen{border-radius:38px;inset:9px}#ark .lk-time{font-size:72px}#ark .notif{top:238px}#ark .vu{width:72px;height:72px}}</style>
+<div id="ark">
+<header class="top"><div class="wrap"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/wordmark-dark.png" alt="ARK VESSEL AI" width="96" height="52"><a class="skip" href="#talk">Skip to call or book</a></div></header>
+
+<section class="sec hero" id="top">
+  <div class="dotbg"></div>
+  <div class="wrap">
+    <div class="intro rv">
+      <span class="eyebrow">Behind the scenes</span>
+      <h1>This is what just happened behind the scenes for <span id="coName">your business</span>.</h1>
+      <p class="lead">You sent a request through your demo site. This is what the system does with a request like that, from your side and your customer’s side. Reply to the customer on the phone and watch it work.</p>
+    </div>
+
+    <div class="stage">
+      <div class="phone-col rv">
+        <div class="phone" id="phone">
+          <span class="btn-l b1"></span><span class="btn-l b2"></span><span class="btn-l b3"></span><span class="btn-r"></span>
+          <div class="bezel">
+            <div class="screen" id="screen">
+              <div class="island"></div>
+              <div class="sbar"><b id="sbTime">9:41</b><span class="sig"><i></i><i></i><i></i><i></i><svg viewBox="0 0 26 12" width="22" height="11" aria-hidden="true"><rect x="0.5" y="0.5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span></div>
+
+              <div class="lock" id="lock">
+                <div class="lk-date" id="lkDate">Tuesday, December 31</div>
+                <div class="lk-time" id="lkTime">9:41</div>
+                <div class="notif" id="notif" role="button" tabindex="0" aria-label="Open the new lead message">
+                  <div class="n-ic"><img src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/bird-white.png" alt=""></div>
+                  <div class="n-tx"><div class="n-hd"><b>ArkVessel Lead Alert</b><span>now</span></div><p id="notifTx">New lead</p></div>
+                </div>
+                <div class="lk-hint" id="lkHint">Waiting for a new lead…</div>
+              </div>
+
+              <div class="msgs" id="msgs" aria-hidden="true">
+                <div class="m-head"><button class="m-back" id="mBack" type="button" aria-label="Back"><svg viewBox="0 0 12 20" width="12" height="20"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="m-av" id="mAv">SM</div><div class="m-nm"><b id="mName">Sarah M.</b><span>Customer</span></div></div>
+                <div class="thread" id="thread" role="log" aria-live="polite"></div>
+                <div class="quick" id="quick"></div>
+                <form class="comp" id="comp" autocomplete="off"><input id="compIn" type="text" inputmode="text" enterkeyhint="send" placeholder="Reply as the owner" maxlength="200" aria-label="Type your reply" disabled><button type="submit" id="compGo" aria-label="Send" disabled><svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+              </div>
+              <div class="hbar"></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note" id="demoNote">Demo only. Nothing here is a real text, and no one was contacted.</p>
+        <div class="prog" id="prog" aria-live="polite"><span id="progTx">0 of 6 seen</span><div class="pdots" id="pdots"></div></div>
+      </div>
+
+      <div class="cards" id="cards">
+        <div class="pc rv" data-k="capture"><span class="n">01</span><h3>Every lead captured</h3><p>Quote requests, estimate chats and calls land in one place, with the name, the problem and the address already attached.</p><i class="ck" aria-hidden="true"></i></div>
+        <div class="pc rv" data-k="followup"><span class="n">02</span><h3>Followed up automatically</h3><p>A friendly text goes out the next day, so a lead that goes quiet does not slip away.</p><i class="ck" aria-hidden="true"></i></div>
+        <div class="pc rv" data-k="missed"><span class="n">03</span><h3>Missed calls texted back</h3><p>If you are under a unit or on a roof and cannot pick up, the caller gets a text right away instead of a voicemail they may never leave.</p><i class="ck" aria-hidden="true"></i></div>
+        <div class="pc rv" data-k="book"><span class="n">04</span><h3>Appointments booked for you</h3><p>The customer picks a time in the thread, and you get a confirmation. No phone tag.</p><i class="ck" aria-hidden="true"></i></div>
+        <div class="pc rv" data-k="review"><span class="n">05</span><h3>Reviews requested</h3><p>After the job, a short text asks for a review while the visit is still fresh.</p><i class="ck" aria-hidden="true"></i></div>
+        <div class="pc rv" data-k="compete"><span class="n">06</span><h3>Don’t lose the job to your competitor</h3><p>A homeowner with a broken AC often reaches out to more than one company. A fast, friendly reply is what keeps the job with you.</p><i class="ck" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="talk">
+  <div class="dotbg"></div>
+  <div class="wrap">
+    <div class="close rv">
+      <img class="vu" src="https://sowersseedllc-hash.github.io/arkvessel-hvac-funnel/assets/brand/vu-nguyen-founder-bw.jpg" alt="Vu Nguyen, founder of ArkVessel AI" width="96" height="96" loading="lazy">
+      <span class="eyebrow">ArkVessel AI</span>
+      <h2>Want this working for <span id="coName2">your business</span>?</h2>
+      <p class="lead">The site you just tried is a complimentary demo we built for your company. If it felt useful, call Vu now, or pick a time and we will walk through what it would take to set it up.</p>
+      <div class="cta-row"><a class="btn" id="callBtn" href="tel:+19493450342" data-call>Call Vu now <span class="arr">&rarr;</span></a><a class="btn" id="bookBtn" href="https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM" target="_blank" rel="noopener">Book a time <span class="arr">&rarr;</span></a></div>
+      <p class="fine-p">Everything above was a simulation. No real texts were sent.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>/* Page 4: "lead experience" page. ArkVessel speaking to the HVAC owner.
+   Reads the same personalization params as page 3 (company, town, state, call ...) plus the lead the owner just entered, which page 3 passes in the URL hash (#l=...).
+   Front-end only: a scripted, branching text conversation. No real SMS is sent anywhere. */
+(function () {
+  var root = document.getElementById('ark'); if (!root) return;
+  var $ = function (s, c) { return (c || root).querySelector(s); }, $$ = function (s, c) { return Array.prototype.slice.call((c || root).querySelectorAll(s)); };
+  var rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  root.classList.add('js'); if (rm) root.classList.add('rm');
+  var SP = window.ARK_LEAD_SPEED || 1; /* test hook only: 0.1 = 10x faster */
+
+  /* ===== EDIT ME ===== */
+  var CONFIG = {
+    callNumber: '(949) 345-0342', /* Vu's number: must match page 3's callNumber. A link can override with &call= */
+    bookUrl: 'https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM'
+  };
+
+  /* ===== params (same parser as page 3) ===== */
+  var KEYS = 'company|business|name|town|city|state|phone|call|email|address|hours|license|years|utm_[a-z]+|ref|contact';
+  var P = {};
+  (location.search || '').replace(/^\?/, '').split(new RegExp('&(?=(?:' + KEYS + ')=)', 'i')).forEach(function (kv) {
+    var i = kv.indexOf('='); if (i < 1) return;
+    var k = kv.slice(0, i).toLowerCase(), v = kv.slice(i + 1).replace(/\+/g, ' ');
+    try { v = decodeURIComponent(v); } catch (e) { v = v.replace(/%26/gi, '&').replace(/%27/g, "'").replace(/%20/g, ' '); }
+    P[k] = v.replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  });
+  var company = P.company || P.business || P.name || '', co = company || 'your company';
+  var town = P.town || P.city || '';
+  var callNum = P.call || CONFIG.callNumber, d = callNum.replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
+  $('#callBtn').setAttribute('href', 'tel:+' + d);
+  $('#bookBtn').setAttribute('href', CONFIG.bookUrl);
+  $('#coName').textContent = company || 'your business'; $('#coName2').textContent = company || 'your business';
+
+  /* ===== the lead the owner just entered (hash, never sent to a server) ===== */
+  var L = {};
+  try { var m = /(?:^|[#&])l=([^&]*)/.exec(location.hash || ''); if (m) L = JSON.parse(decodeURIComponent(m[1])) || {}; } catch (e) { L = {}; }
+  function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, n || 80); }
+  var real = !!clean(L.n);
+  var fullName = clean(L.n) || 'Sarah M.', first = fullName.split(/\s+/)[0];
+  var issueRaw = clean(L.i, 60).replace(/^Other:\s*/i, '') || 'Not cooling';
+  var addr = [clean(L.a, 60), [clean(L.c, 30), clean(L.z, 10)].filter(Boolean).join(' ')].filter(Boolean).join(', ') || (town ? town + (P.state ? ', ' + P.state.toUpperCase().slice(0, 2) : '') : 'your service area');
+  var KIND = [
+    [/not cooling|no cool|cooling/i, 'AC not cooling', 'Still blowing warm air here.'],
+    [/not heating|no heat|heating/i, 'no heat', 'Still no heat in the house.'],
+    [/noise|smell/i, 'strange noise or smell', 'It is still making that noise.'],
+    [/leak|water/i, 'leaking water', 'There is still water by the unit.'],
+    [/new system|replacement|install/i, 'a new system quote', 'I would like a price on a new system.'],
+    [/maintenance|tune/i, 'a tune-up', 'I would like to get it tuned up before it gets busy.']
+  ], issuePhrase = issueRaw.toLowerCase(), issueLine = 'Still having the problem.';
+  for (var k = 0; k < KIND.length; k++) if (KIND[k][0].test(issueRaw)) { issuePhrase = KIND[k][1]; issueLine = KIND[k][2]; break; }
+  $('#mName').textContent = fullName;
+  $('#mAv').textContent = fullName.split(/\s+/).slice(0, 2).map(function (x) { return x.charAt(0).toUpperCase(); }).join('') || 'C';
+  if (!real) $('#demoNote').textContent = 'Demo only. This sample lead is shown because no form details came with this link. Nothing here is a real text.';
+
+  /* ===== clocks ===== */
+  function t12(dt) { var h = dt.getHours(), mi = dt.getMinutes(); return (h % 12 || 12) + ':' + (mi < 10 ? '0' : '') + mi + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  var now = new Date();
+  $('#lkTime').textContent = t12(now).replace(/ [AP]M$/, ''); $('#sbTime').textContent = t12(now).replace(/ [AP]M$/, '');
+  $('#lkDate').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  $('#notifTx').textContent = 'New lead: ' + fullName + ', ' + issuePhrase + ', ' + addr + ', wants service';
+
+  /* ===== slow reveals ===== */
+  var rvs = $$('.rv');
+  if (!('IntersectionObserver' in window) || rm) rvs.forEach(function (e) { e.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function (es) {
+      var b = 0; es.forEach(function (en) { if (en.isIntersecting) { en.target.style.setProperty('--d', (b++ * 300) + 'ms'); en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    rvs.forEach(function (e) { io.observe(e); });
+  }
+
+  /* ===== the phone ===== */
+  var screen = $('#screen'), notif = $('#notif'), thread = $('#thread'), quick = $('#quick'), comp = $('#comp'), compIn = $('#compIn'), compGo = $('#compGo');
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms * SP); }); };
+  function scrollEnd() { thread.scrollTop = thread.scrollHeight; }
+  function put(el, wait) { thread.appendChild(el); void el.offsetWidth; el.classList.add('on'); scrollEnd(); return el; }
+  function bub(cls, txt) { var e = document.createElement('div'); e.className = 'b ' + cls; e.textContent = txt; put(e); e.classList.add('on'); return e; }
+  function tag(txt, left) { var e = document.createElement('div'); e.className = 'tag' + (left ? ' l' : ''); e.textContent = txt; put(e); return e; }
+  function mark(txt, miss) { var e = document.createElement('div'); e.className = 'mark' + (miss ? ' miss' : ''); e.textContent = txt; put(e); return e; }
+  function ev(title, lines, big, ok) {
+    var e = document.createElement('div'); e.className = 'ev' + (ok ? ' ok' : ''); var b = document.createElement('b'); b.textContent = title; e.appendChild(b);
+    (lines || []).forEach(function (l) { var s = document.createElement('div'); if (l.href) { var a = document.createElement('a'); a.href = l.href; a.textContent = l.t; a.style.cssText = 'color:var(--cy-deep);font-weight:700'; s.appendChild(a); } else s.textContent = l; e.appendChild(s); });
+    if (big) { var g = document.createElement('span'); g.className = 'big'; g.textContent = big; e.appendChild(g); }
+    return put(e);
+  }
+  async function customer(txt) {
+    var ty = document.createElement('div'); ty.className = 'typing'; ty.innerHTML = '<i></i><i></i><i></i>'; ty.setAttribute('aria-label', 'Customer is typing'); put(ty);
+    await sleep(1700 + Math.min(txt.length * 22, 1500));
+    ty.remove(); bub('cu', txt); await sleep(900);
+  }
+  async function auto(label, txt) { tag(label); await sleep(500); bub('out', txt); await sleep(1100); }
+
+  /* progress + pain-point cards */
+  var lit = {}, NAMES = { capture: 'Every lead captured', followup: 'Followed up automatically', missed: 'Missed calls texted back', book: 'Appointments booked for you', review: 'Reviews requested', compete: 'Don’t lose the job to your competitor' };
+  var dots = $('#pdots'); for (var q = 0; q < 6; q++) dots.appendChild(document.createElement('i'));
+  function light(k) {
+    if (lit[k]) return; lit[k] = 1; var c = $('.pc[data-k=' + k + ']'); if (c) c.classList.add('lit');
+    var n = Object.keys(lit).length; $$('i', dots).forEach(function (x, i) { x.classList.toggle('on', i < n); });
+    $('#progTx').textContent = n + ' of 6 seen: ' + NAMES[k];
+  }
+
+  /* composer */
+  var gateRes = null, free = false;
+  function setQuick(arr) {
+    quick.innerHTML = '';
+    (arr || []).forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.addEventListener('click', function () { submit(t); }); quick.appendChild(b); });
+  }
+  function enable(on, ph) { compIn.disabled = !on; compGo.disabled = !on; if (ph) compIn.placeholder = ph; }
+  function gate(chips, ph) { return new Promise(function (res) { gateRes = res; setQuick(chips); enable(true, ph || 'Reply as the owner'); if (!/Mobi|Android/i.test(navigator.userAgent)) compIn.focus({ preventScroll: true }); }); }
+  function submit(t) {
+    t = clean(t, 200); if (!t) return;
+    if (gateRes) { var r = gateRes; gateRes = null; setQuick([]); enable(false, 'Watching the system work…'); bub('out me', t); compIn.value = ''; r(t); }
+    else if (free) { bub('out me', t); compIn.value = ''; freeReply(t); }
+  }
+  comp.addEventListener('submit', function (e) { e.preventDefault(); submit(compIn.value); });
+
+  /* the scripted customer */
+  var DAYS = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu: 'Thu', fri: 'Fri', sat: 'Sat', sun: 'Sun' };
+  function parseWhen(t) {
+    var s = t.toLowerCase(), day = '', time = '', m;
+    if ((m = /\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\b/.exec(s))) day = DAYS[m[1]];
+    else if (/\btomorrow|tmrw\b/.test(s)) day = 'Tomorrow'; else if (/\btoday|tonight|asap|right now|this afternoon|this evening\b/.test(s)) day = 'Today';
+    if ((m = /\b(\d{1,2})(?::(\d\d))?\s?(am|pm|a\.m\.|p\.m\.)/.exec(s))) time = m[1] + ':' + (m[2] || '00') + ' ' + (/^a/.test(m[3]) ? 'AM' : 'PM');
+    else if ((m = /\bat (\d{1,2})(?::(\d\d))?\b/.exec(s)) && +m[1] >= 1 && +m[1] <= 12) time = m[1] + ':' + (m[2] || '00') + ' ' + (+m[1] >= 7 && +m[1] <= 11 ? 'AM' : 'PM');
+    else if (/morning/.test(s)) time = '9:00 AM'; else if (/afternoon/.test(s)) time = '2:00 PM'; else if (/evening|tonight/.test(s)) time = '5:00 PM';
+    if (!day && !time) return null;
+    if (!time) time = day === 'Today' ? '2:00 PM' : '9:00 AM'; if (!day) day = 'Tue';
+    return day + ' ' + time;
+  }
+  function reply(t, turns) {
+    var s = t.toLowerCase(), nudge = turns >= 2 ? ' Can you give me a day and time?' : ' When can someone come out?';
+    if (/\b(how much|cost|price|fee|charge|quote|estimate|\$)/.test(s)) return 'Okay, thanks for being upfront about that.' + nudge;
+    if (/\b(old|age|year|brand|model|system|unit)\b/.test(s)) return 'It is about twelve years old, I think. I am not sure of the brand.' + nudge;
+    if (/\b(address|where|street|located|gate|park)/.test(s)) return 'It is the address I put in the form. There is parking out front.' + nudge;
+    if (/\b(sorry|apolog)/.test(s)) return 'No problem at all.' + nudge;
+    if (/^(hi|hello|hey|thanks|thank you|good )/.test(s)) return 'Thank you!' + nudge;
+    if (/\?/.test(s)) return 'Good question. I am not sure, to be honest.' + nudge;
+    return 'Okay, got it.' + nudge;
+  }
+  async function freeReply(t) {
+    var s = t.toLowerCase(), a = /thank|great|awesome|perfect/.test(s) ? 'You are welcome. Thank you!' : /\?/.test(s) ? 'Thanks. I will let you know if anything changes.' : 'Sounds good. Thank you!';
+    await sleep(500); await customer(a);
+  }
+
+  /* ===== the story ===== */
+  var started = false, openRes = null;
+  function openApp() { if (screen.classList.contains('opened')) return; screen.classList.add('opened'); $('#msgs').setAttribute('aria-hidden', 'false'); if (openRes) { openRes(); openRes = null; } }
+  notif.addEventListener('click', openApp); notif.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openApp(); } });
+  $('#mBack').addEventListener('click', function () { /* decorative: the demo stays in the thread */ });
+
+  async function story() {
+    var when = null, turns = 0, nowT = new Date();
+    await sleep(1100); notif.classList.add('show'); $('#lkHint').textContent = 'Tap the alert to open it';
+    await Promise.race([new Promise(function (r) { openRes = r; }), sleep(5200)]); openApp();
+    await sleep(1500);
+    mark('Today ' + t12(nowT));
+    await sleep(700);
+    ev('New lead', [fullName, issuePhrase.charAt(0).toUpperCase() + issuePhrase.slice(1), addr, 'Wants service'], null, true); light('capture');
+    await sleep(1800);
+    await auto('Auto-reply · sent instantly', 'Hi ' + first + ', this is ' + co + '. Thanks for reaching out about ' + issuePhrase + '. We got your request, and a tech is being lined up now. When is a good time for you?');
+    await sleep(900);
+    await customer('Thanks for the quick reply! ' + issueLine + ' How soon can someone come out?');
+
+    /* gate 1: the owner replies until a day/time comes up */
+    $('#progTx').textContent = 'Your turn: reply to ' + first;
+    var chips = ['We can be there Tuesday at 9:00 AM', 'How old is the system?', 'What’s the address again?'];
+    while (!when) {
+      var t = await gate(chips, 'Reply as the owner');
+      when = parseWhen(t); if (when) break;
+      turns++; await sleep(600); await customer(reply(t, turns)); chips = ['Tuesday at 9:00 AM works', 'Tomorrow morning'];
+    }
+    await sleep(700);
+    await customer('Perfect, that works for me.');
+    await auto('Auto-confirmation · sent instantly', 'You are booked, ' + first + '! ' + co + ' will see you ' + when + '. Reply C to confirm or R to reschedule.');
+    ev('Appointment booked', [], when, true); light('book');
+    await sleep(1800);
+    await customer('C');
+    await sleep(1600);
+
+    /* missed call text-back */
+    var mt = new Date(nowT.getTime() + 11 * 60000);
+    mark('Missed call · ' + fullName + ' · ' + t12(mt), true); await sleep(2000);
+    await auto('Missed-call text-back · sent instantly', 'Sorry we missed your call, ' + first + '! This is ' + co + '. We are with another customer right now. Text us here and we will get right back to you.'); light('missed');
+    await sleep(900);
+    await customer('No worries! Just making sure someone will be here ' + when + '?');
+    var t2 = await gate(['Yes, we’ll see you then', 'Confirmed. Our tech will text you on the way'], 'Reply as the owner');
+    await sleep(500);
+    await customer(/\?/.test(t2) ? 'Great, thank you!' : /confirm|yes|see you|will|we.ll/i.test(t2) ? 'Great, thank you so much!' : 'Okay, thanks!');
+    await sleep(1400);
+
+    /* next-day follow-up */
+    mark('The next day · 8:00 AM'); await sleep(1800);
+    await auto('Automatic follow-up · sent next day', 'Hi ' + first + ', ' + co + ' here. A quick reminder that your visit is ' + when + '. Anything we should know before we arrive, like a gate code or pets?'); light('followup');
+    await sleep(900);
+    await customer('No gate code, and the dog is friendly. See you then!');
+    await sleep(1400);
+
+    /* review request */
+    mark('After the job'); await sleep(1800);
+    await auto('Review request · sent automatically', 'Thanks for choosing ' + co + ', ' + first + '! If we earned it, a quick review helps your neighbors find a tech they can trust.');
+    var rl = document.createElement('div'); rl.className = 'b out'; rl.textContent = '★★★★★  Leave a review'; rl.style.cssText = 'font-weight:700;background:#fff;color:var(--cy-deep);border:1px solid var(--cy)'; put(rl); light('review'); await sleep(1500);
+    await customer('Done, thanks again!');
+    await sleep(1200);
+
+    /* wrap-up */
+    ev('What just ran', ['Every cyan message above went out on its own. The dark ones are the replies you wrote.', 'A customer left waiting may call the next company on the list. Here, nobody waited.', { t: 'Call or book a time →', href: '#talk' }], null, false); light('compete');
+    free = true; setQuick([]); enable(true, 'Keep chatting, or scroll down');
+  }
+
+  function begin() { if (started) return; started = true; story().catch(function (e) { if (window.console) console.warn(e); }); }
+  var pc = $('#phone');
+  if ('IntersectionObserver' in window) { var io2 = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io2.disconnect(); begin(); } }, { threshold: .55 }); io2.observe(pc); }
+  else begin();
+  window.ark4 = { begin: begin };
+})();
+</script>

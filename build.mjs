@@ -42,6 +42,7 @@ const pages = [
   { f: 'page-1', t: 'ArkVessel AI | Safe passage', css: ['ark.css'], body: 'page1.body.html', js: ['motion.js', 'ark.js'], next: '/hvac-step-2' },
   { f: 'page-2', t: 'ArkVessel AI | Let\'s build the systems that carry it', css: ['ark.css'], body: 'page2.body.html', js: ['motion.js', 'ark.js'], next: '/hvac-step-3' },
   { f: 'page-3', t: 'Your website preview', css: ['demo.css'], body: 'page3.body.html', js: ['demo.js'] },
+  { f: 'page-4', t: 'What just happened behind the scenes | ArkVessel AI', css: ['lead.css'], body: 'page4.body.html', js: ['lead.js'] },
 ];
 fs.mkdirSync(path.join(R, 'ghl'), { recursive: true });
 for (const p of pages) {

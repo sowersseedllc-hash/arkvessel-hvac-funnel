@@ -166,6 +166,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     years: '7',                      /* years in business; a link can override with &years= */
     license: '',                     /* license number; hidden when empty; a link can set &license= */
     bookUrl: '',                     /* calendar link for "Book a Time" (blank = scrolls to the quote form) */
+    leadUrl: '',                     /* where the owner lands after submitting (page 4). Blank = page-4.html next to this page. In GHL set to the page 4 funnel step path, e.g. '/hvac-step-4'. Params pass through automatically. */
     webhookUrl: ''                   /* GHL inbound webhook (Workflow trigger) that receives leads. Blank = demo mode, nothing is sent. */
   };
 
@@ -330,9 +331,18 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     try {
       window.dispatchEvent(new CustomEvent(evName, { detail: Object.assign({}, payload, { fileObjects: files || [] }) }));
       if (typeof window.ARK_HVAC_ONSUBMIT === 'function') window.ARK_HVAC_ONSUBMIT(payload, files || []);
-      if (CONFIG.webhookUrl) fetch(CONFIG.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(function () {});
+      if (CONFIG.webhookUrl) fetch(CONFIG.webhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(function () {});
     } catch (e) {}
   }
+
+  /* ===== after a lead is submitted, send the owner to page 4 (the lead-experience page). Lead details travel in the URL hash (never sent to a server). ===== */
+  function leadUrl(name, issue, v) {
+    var pp = (v && v.addressParts) || {}, a = pp.street || ((v && v.address) || '').slice(0, 60);
+    var info = { n: name || '', i: issue || '', a: a, c: pp.city || '', z: pp.zip || '' }, h = '';
+    try { h = '#l=' + encodeURIComponent(JSON.stringify(info)); } catch (e) {}
+    return (window.ARK_HVAC_LEAD_URL || CONFIG.leadUrl || 'page-4.html') + (location.search || '') + h;
+  }
+  function goLead(url, delay) { if (window.ARK_HVAC_NOREDIRECT) return; setTimeout(function () { location.href = url; }, delay); }
 
   /* ===== shared contact fields: name, mobile + text-code verification, email (required), address with type-ahead ===== */
   var ST = { Alabama: 'AL', Alaska: 'AK', Arizona: 'AZ', Arkansas: 'AR', California: 'CA', Colorado: 'CO', Connecticut: 'CT', Delaware: 'DE', 'District of Columbia': 'DC', Florida: 'FL', Georgia: 'GA', Hawaii: 'HI', Idaho: 'ID', Illinois: 'IL', Indiana: 'IN', Iowa: 'IA', Kansas: 'KS', Kentucky: 'KY', Louisiana: 'LA', Maine: 'ME', Maryland: 'MD', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN', Mississippi: 'MS', Missouri: 'MO', Montana: 'MT', Nebraska: 'NE', Nevada: 'NV', 'New Hampshire': 'NH', 'New Jersey': 'NJ', 'New Mexico': 'NM', 'New York': 'NY', 'North Carolina': 'NC', 'North Dakota': 'ND', Ohio: 'OH', Oklahoma: 'OK', Oregon: 'OR', Pennsylvania: 'PA', 'Rhode Island': 'RI', 'South Carolina': 'SC', 'South Dakota': 'SD', Tennessee: 'TN', Texas: 'TX', Utah: 'UT', Vermont: 'VT', Virginia: 'VA', Washington: 'WA', 'West Virginia': 'WV', Wisconsin: 'WI', Wyoming: 'WY' };
@@ -460,14 +470,17 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     var tags = ['Quote Request', 'Request: ' + iss]; if (sms) tags.push('SMS consent'); if (v.phoneVerified) tags.push('Phone verified');
     var payload = { source: 'Quote request form', company: company, town: town, requestType: 'Quote request', issue: issue, contact: Object.assign(v, { preferredContact: sms ? 'Text' : 'Call', smsConsent: sms, smsConsentText: sms ? smsText : '', smsConsentAt: sms ? new Date().toISOString() : '' }), tags: tags, page: location.href.split('#')[0], submittedAt: new Date().toISOString() };
     deliver(payload, 'ark-quote-submit', []);
+    var nextUrl = leadUrl(v.name, iss === 'Other' ? oth : iss, v);
     var ok = qForm.nextElementSibling; qForm.hidden = true;
     if (ok && ok.classList.contains('ok')) {
       ok.textContent = ''; var h3 = document.createElement('h3'); h3.textContent = 'Thanks, ' + v.name.split(/\s+/)[0] + '. We got it.'; var p1 = document.createElement('p'); p1.style.cssText = 'color:var(--slate);margin:0'; p1.textContent = 'A ' + company + ' team member will reach out shortly.';
       ok.appendChild(h3); ok.appendChild(p1);
       var cb = document.createElement('a'); cb.className = 'btn go'; cb.href = phoneTel; cb.textContent = 'Call Now'; ok.appendChild(cb);
+      var nx = document.createElement('a'); nx.className = 'btn'; nx.href = nextUrl; nx.style.cssText = 'margin-left:10px;background:var(--ac)'; nx.textContent = 'See what happens next'; ok.appendChild(nx);
       if (!connected()) { var n = document.createElement('p'); n.className = 'note'; n.style.marginTop = '14px'; n.textContent = 'Demo preview: this form isn’t connected yet, so nothing was sent.'; ok.appendChild(n); }
       ok.classList.add('show');
     }
+    goLead(nextUrl, 2800);
   });
 
   /* ================= INSTANT ESTIMATE ASSISTANT =================
@@ -612,7 +625,9 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
     var ct = await capture(id); D.contact = ct;
     var first = ct.name.split(/\s+/)[0];
     submitLead();
-    await say(id, 'Thanks, ' + first + '! A ' + company + ' team member will reach out shortly.', [{ label: 'Call Now', href: ESPHONE }, { label: 'Book a Time', href: CONFIG.bookUrl || '#contact' }]);
+    var nextUrl = leadUrl(ct.name, D.issue || D.requestType, ct);
+    await say(id, 'Thanks, ' + first + '! A ' + company + ' team member will reach out shortly.', [{ label: 'Call Now', href: ESPHONE }, { label: 'Book a Time', href: CONFIG.bookUrl || '#contact' }, { label: 'See what happens next', href: nextUrl }]);
+    goLead(nextUrl, 4500);
     if (!connected()) await say(id, 'Demo preview: this assistant isn’t connected yet, so nothing was sent.', null, 'small');
   }
   function submitLead() {

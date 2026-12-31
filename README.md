@@ -20,3 +20,10 @@ Page 3 GHL hooks: embed slots `#ghl-form-quote` (quote form), `#ghl-reviews-slot
 Build one page only: `PAGE=page-3 node build.mjs`.
 Slots to paste GHL code: search for `GHL FORM SLOT`, `GHL CHAT WIDGET SLOT`, `ghl-reviews-slot` in `src/page3.body.html`.
 Motion: scroll reveals ~2s with 12px travel, 300ms staggers, 800ms hovers, cursor spotlight on the dot grid, magnetic buttons, card tilt, parallax, slow marquees. Honors `prefers-reduced-motion`.
+
+## Page 4: lead experience (ArkVessel speaking to the owner)
+- Files: `src/page4.body.html`, `src/lead.css`, `src/lead.js` -> `page-4.html`, `ghl/page-4.ghl.html`. Build: `PAGE=page-4 node build.mjs`.
+- Page 3 redirects here ~3s after the quote form or Instant Estimate is submitted (the GHL hooks still fire first; the webhook uses `keepalive`). Same query params pass through; the lead (name, problem, address) rides in the URL hash `#l=`.
+- Page 3 config: `leadUrl` (blank = `page-4.html`; in GHL `'/hvac-step-4'`) or `window.ARK_HVAC_LEAD_URL`. `window.ARK_HVAC_NOREDIRECT = true` disables the redirect (testing).
+- Page 4 config (top of `lead.js`): `callNumber` (must match page 3) and `bookUrl`. The conversation is scripted front-end only; no SMS is sent.
+- GHL paste prompt: `ghl/EXTENSION-PROMPT-PAGE4.md`.
