@@ -241,8 +241,9 @@ window.__arkFaq = function (c) {
   /* ===== EDIT ME: defaults used when the link does not carry a value ===== */
   var CONFIG = {
     assistantName: 'Billy',          /* name of the Instant Estimate assistant */
-    callNumber: '(949) 345-0342',    /* EVERY Call Now button / tel: link dials this number (the GHL Voice AI receptionist line). A link can override it with &call= */
-    phone: '',                       /* number SHOWN on the page when the link has no &phone= (blank = shows callNumber) */
+    aiCallNumber: '(949) 539-3851',  /* EVERY Call Now button / tel: link on this page dials Sara, the ArkVessel AI receptionist. A link can override it with &call= */
+    vuCallNumber: '(949) 345-0342',  /* Vu's own line. Only page 4's 'Call Vu now' dials it; nothing on this page does. */
+    phone: '',                       /* number SHOWN on the page when the link has no &phone= (blank = shows aiCallNumber) */
     email: '', address: '',          /* shown in the contact block when set (rows hide when empty) */
     hours: 'Mon-Fri 8:00 AM - 5:00 PM',
     license: '',                     /* license number; hidden when empty; a link can set &license= */
@@ -286,7 +287,7 @@ window.__arkFaq = function (c) {
   function telOf(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
   var company = window.__arkNormName(P.company || P.business || P.name || CONFIG.company || 'Your Company Heating & Air');
   var town = P.town || P.city || CONFIG.town || '', state = /^[a-z]{2}$/i.test(P.state || CONFIG.state || '') ? (P.state || CONFIG.state).toUpperCase() : '';
-  var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
+  var callNum = P.call || CONFIG.aiCallNumber, phoneTel = telOf(callNum);
   var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);
   var email = P.email || CONFIG.email, address = P.address || CONFIG.address, hours = P.hours || CONFIG.hours || 'Mon-Fri 8:00 AM - 5:00 PM';
   var license = P.license || CONFIG.license;

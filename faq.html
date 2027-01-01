@@ -113,7 +113,7 @@ window.__arkFaq = function (c) {
   root.classList.add('js'); if (rm) root.classList.add('rm');
   /* ===== EDIT ME (keep in step with page 3's CONFIG) ===== */
   var CONFIG = {
-    callNumber: '(949) 345-0342', phone: '', email: '', address: '', hours: 'Mon-Fri 8:00 AM - 5:00 PM', license: '',
+    aiCallNumber: '(949) 539-3851', vuCallNumber: '(949) 345-0342', phone: '', email: '', address: '', hours: 'Mon-Fri 8:00 AM - 5:00 PM', license: '',
     homeUrl: '',                     /* the site's home page (page 3). Blank = page-3.html next to this page. In GHL set to the page path, e.g. '/hvac-step-3'. Params pass through automatically. */
     company: '', town: '', state: '', siteUrl: '', logoUrl: '', ogImage: '', priceRange: ''
   };
@@ -130,7 +130,7 @@ window.__arkFaq = function (c) {
   function telOf(s) { var d = (s || '').replace(/\D/g, ''); if (d.length === 10) d = '1' + d; return 'tel:+' + d; }
   var company = window.__arkNormName(P.company || P.business || P.name || CONFIG.company || 'Your Company Heating & Air');
   var town = P.town || P.city || CONFIG.town || '', state = /^[a-z]{2}$/i.test(P.state || CONFIG.state || '') ? (P.state || CONFIG.state).toUpperCase() : '';
-  var callNum = P.call || CONFIG.callNumber, phoneTel = telOf(callNum);
+  var callNum = P.call || CONFIG.aiCallNumber, phoneTel = telOf(callNum);
   var phoneDisp = fmtPhone(P.phone || CONFIG.phone || callNum);
   var email = P.email || CONFIG.email, address = P.address || CONFIG.address, hours = P.hours || CONFIG.hours || 'Mon-Fri 8:00 AM - 5:00 PM';
   var license = P.license || CONFIG.license;

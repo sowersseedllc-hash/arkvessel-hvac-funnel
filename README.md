@@ -25,7 +25,7 @@ Motion: scroll reveals ~2s with 12px travel, 300ms staggers, 800ms hovers, curso
 - Files: `src/page4.body.html`, `src/lead.css`, `src/lead.js` -> `page-4.html`, `ghl/page-4.ghl.html`. Build: `PAGE=page-4 node build.mjs`.
 - Page 3 redirects here ~3s after the quote form or Instant Estimate is submitted (the GHL hooks still fire first; the webhook uses `keepalive`). Same query params pass through; the lead (name, problem, address) rides in the URL hash `#l=`.
 - Page 3 config: `leadUrl` (blank = `page-4.html`; in GHL `'/hvac-step-4'`) or `window.ARK_HVAC_LEAD_URL`. `window.ARK_HVAC_NOREDIRECT = true` disables the redirect (testing).
-- Page 4 config (top of `lead.js`): `callNumber` (must match page 3) and `bookUrl`. The conversation is scripted front-end only; no SMS is sent.
+- Call numbers (CONFIG in demo.js, faq.js, lead.js): `aiCallNumber` (949) 539-3851 = Sara, the ArkVessel AI receptionist; every Call button and "Call the AI now" dials it (`&call=` overrides it). `vuCallNumber` (949) 345-0342 = Vu; only page 4 "Call Vu now" dials it. Page 4 config (top of `lead.js`): `aiCallNumber`, `vuCallNumber` and `bookUrl`. The conversation is scripted front-end only; no SMS is sent.
 - GHL paste prompt: `ghl/EXTENSION-PROMPT-PAGE4.md`.
 - Page 4 also has a 'Test the AI receptionist' section: a Call the AI now button (Vu's number) and a 'Have the AI call me' form (consent required). Hook: `aiCallWebhookUrl` in `lead.js` (or `window.ARK_LEAD_ONCALL` / the `ark-aicall-request` event). Build the workflow draft with `ghl/EXTENSION-PROMPT-AICALL.md`.
 

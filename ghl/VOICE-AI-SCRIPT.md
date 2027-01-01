@@ -3,9 +3,9 @@
 Status: NOT applied in GHL. The GHL tools I have cannot read or edit Voice AI agents, so this file holds (A) the agent prompt text and (B) the browser extension prompt that applies it.
 
 ## Number check (please read)
-- The demo site's Call buttons dial **(949) 345-0342**, the number Vu named.
+- SUPERSEDED: the demo site's Call buttons now dial Sara at **(949) 539-3851**; see EXTENSION-PROMPT-SARA.md / the updated agent. (949) 345-0342 is Vu's own line, used only by page 4 "Call Vu now".
 - The GHL location profile phone for ArkVessel AI (k6YbHyfo2GHpVSBjspgA) is **(714) 422-8453**. The two do not match, and I cannot list the location's purchased phone numbers with my tools.
-- To change the number every Call button dials, edit `callNumber` in the CONFIG block of `src/demo.js` (one line) and rebuild, or add `&call=<number>` to a link. The extension prompt below asks Claude to check which number the Voice AI agent is actually attached to and report it.
+- To change the number every Call button dials, edit `aiCallNumber` in the CONFIG block of `src/demo.js` (one line) and rebuild, or add `&call=<number>` to a link. The extension prompt below asks Claude to check which number the Voice AI agent is actually attached to and report it.
 
 ## A. Agent prompt text (paste into the Voice AI agent's prompt / greeting)
 

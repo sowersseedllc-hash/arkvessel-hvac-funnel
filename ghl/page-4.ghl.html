@@ -72,7 +72,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
         <span class="n">Option 1</span>
         <h3>Call it now</h3>
         <p>Call and pretend you’re a homeowner with a broken AC. Hear how every call gets answered.</p>
-        <a class="btn" id="aiCall" href="tel:+19493450342" data-call>Call the AI now <span class="arr">&rarr;</span></a>
+        <a class="btn" id="aiCall" href="tel:+19495393851">Call the AI now <span class="arr">&rarr;</span></a>
       </div>
       <div class="tc rv">
         <span class="n">Option 2</span>
@@ -99,7 +99,7 @@ font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var
       <span class="eyebrow">ArkVessel AI</span>
       <h2>Want this working for <span id="coName2">your business</span>?</h2>
       <p class="lead">The site you just tried is a complimentary demo we built for your company. If it felt useful, call Vu now, or pick a time and we will walk through what it would take to set it up.</p>
-      <div class="cta-row"><a class="btn" id="callBtn" href="tel:+19493450342" data-call>Call Vu now <span class="arr">&rarr;</span></a><a class="btn" id="bookBtn" href="https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM" target="_blank" rel="noopener">Book a time <span class="arr">&rarr;</span></a></div>
+      <div class="cta-row"><a class="btn" id="callBtn" href="tel:+19493450342">Call Vu now <span class="arr">&rarr;</span></a><a class="btn" id="bookBtn" href="https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM" target="_blank" rel="noopener">Book a time <span class="arr">&rarr;</span></a></div>
       <p class="fine-p">Everything above was a simulation. No real texts were sent.</p>
     </div>
   </div>
@@ -152,7 +152,8 @@ window.__arkNormName = function (raw) {
 
   /* ===== EDIT ME ===== */
   var CONFIG = {
-    callNumber: '(949) 345-0342', /* Vu's number: must match page 3's callNumber. A link can override with &call= */
+    aiCallNumber: '(949) 539-3851', /* Sara, the ArkVessel AI receptionist: 'Call the AI now' dials this. Must match page 3's aiCallNumber. A link can override it with &call= */
+    vuCallNumber: '(949) 345-0342', /* Vu's own line: only 'Call Vu now' dials this. */
     bookUrl: 'https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM',
     /* HOOK: "Have the AI call me". Point this at a GHL Workflow Inbound Webhook whose workflow ends in a Voice AI outbound call action (see ghl/EXTENSION-PROMPT-AICALL.md).
        Or define window.ARK_LEAD_ONCALL = function (payload) {...} before this script, or listen for the 'ark-aicall-request' event on window. Blank = demo mode, no call is placed. */
@@ -170,8 +171,9 @@ window.__arkNormName = function (raw) {
   });
   var company = window.__arkNormName(P.company || P.business || P.name || ''), co = company || 'your company';
   var town = P.town || P.city || '';
-  var callNum = P.call || CONFIG.callNumber, d = callNum.replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
-  $('#callBtn').setAttribute('href', 'tel:+' + d);
+  function telDigits(s) { var x = (s || '').replace(/\D/g, ''); return x.length === 10 ? '1' + x : x; }
+  var callNum = P.call || CONFIG.aiCallNumber, d = telDigits(callNum), dVu = telDigits(CONFIG.vuCallNumber);
+  $('#callBtn').setAttribute('href', 'tel:+' + dVu);
   $('#bookBtn').setAttribute('href', CONFIG.bookUrl); $('#aiCall').setAttribute('href', 'tel:+' + d);
   $('#coName').textContent = company || 'your business'; $('#coName2').textContent = company || 'your business';
 

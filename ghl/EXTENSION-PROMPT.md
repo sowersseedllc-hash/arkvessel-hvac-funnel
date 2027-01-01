@@ -27,8 +27,8 @@ Confirm:
   - Hero: headline "Fast, Reliable AC Repair & Installation in Chico" over a white service van photo with the business logo on its side panel, softly blended into the dark panel (no hard edge). No person wearing a mask anywhere.
   - Sections in order: intro (with the technician photo wearing a small logo patch, "#1234567" in a small license card (shown only when a license number is present)), Our Services (six cards), Why Choose Us (four items), "What our customers say" with a slow right-to-left reviews strip and a small "Sample reviews" note, "Serving Chico and surrounding communities" with a map of Chico, then a dark contact block (address, email and hours filled in) with a quote form, then the footer.
   - The quote form has tap buttons for the problem ("Not cooling", "Not heating", ...), Other shows a text box, email is required, the mobile number has a "Send code" step, and the address box suggests addresses as you type.
-  - Tap or inspect any "Call Now" button: it must dial (949) 345-0342 (tel:+19493450342) even though the page shows (530) 555-0142.
-  - Remove everything after the "?" so only the plain Preview URL is left: the page must still load (placeholder company name, no map, no license box, phone shown (949) 345-0342, hours Mon-Fri 8:00 AM - 5:00 PM).
+  - Tap or inspect any "Call Now" button: it must dial Sara, the AI receptionist, (949) 539-3851 (tel:+19495393851) even though the page shows (530) 555-0142.
+  - Remove everything after the "?" so only the plain Preview URL is left: the page must still load (placeholder company name, no map, no license box, phone shown (949) 539-3851, hours Mon-Fri 8:00 AM - 5:00 PM).
   - A green "Instant Estimate" button opens a chat that starts "Hey there, I'm Billy...".
   - No horizontal scrolling on phone view, and no GoHighLevel padding or white bars around the content. If there are, fix section/row/column padding and nothing else.
   - If Inter font does not load (text looks like a default serif/sans), open Step settings > Tracking code > Header code and paste this line, then save:

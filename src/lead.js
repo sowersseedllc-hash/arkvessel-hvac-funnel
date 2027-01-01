@@ -10,7 +10,8 @@
 
   /* ===== EDIT ME ===== */
   var CONFIG = {
-    callNumber: '(949) 345-0342', /* Vu's number: must match page 3's callNumber. A link can override with &call= */
+    aiCallNumber: '(949) 539-3851', /* Sara, the ArkVessel AI receptionist: 'Call the AI now' dials this. Must match page 3's aiCallNumber. A link can override it with &call= */
+    vuCallNumber: '(949) 345-0342', /* Vu's own line: only 'Call Vu now' dials this. */
     bookUrl: 'https://api.leadconnectorhq.com/widget/booking/nKJ0QvkCtZJdKvG5vTpM',
     /* HOOK: "Have the AI call me". Point this at a GHL Workflow Inbound Webhook whose workflow ends in a Voice AI outbound call action (see ghl/EXTENSION-PROMPT-AICALL.md).
        Or define window.ARK_LEAD_ONCALL = function (payload) {...} before this script, or listen for the 'ark-aicall-request' event on window. Blank = demo mode, no call is placed. */
@@ -28,8 +29,9 @@
   });
   var company = window.__arkNormName(P.company || P.business || P.name || ''), co = company || 'your company';
   var town = P.town || P.city || '';
-  var callNum = P.call || CONFIG.callNumber, d = callNum.replace(/\D/g, ''); if (d.length === 10) d = '1' + d;
-  $('#callBtn').setAttribute('href', 'tel:+' + d);
+  function telDigits(s) { var x = (s || '').replace(/\D/g, ''); return x.length === 10 ? '1' + x : x; }
+  var callNum = P.call || CONFIG.aiCallNumber, d = telDigits(callNum), dVu = telDigits(CONFIG.vuCallNumber);
+  $('#callBtn').setAttribute('href', 'tel:+' + dVu);
   $('#bookBtn').setAttribute('href', CONFIG.bookUrl); $('#aiCall').setAttribute('href', 'tel:+' + d);
   $('#coName').textContent = company || 'your business'; $('#coName2').textContent = company || 'your business';
 
